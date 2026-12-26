@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru" style="background:#4A9EF5">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Кянкс">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4A9EF5">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D0%9A%D1%8F%D0%BD%D0%BA%D1%81%22%2C%22short_name%22%3A%22%D0%9A%D1%8F%D0%BD%D0%BA%D1%81%22%2C%22description%22%3A%22%D0%A3%D1%87%D0%B8%D0%BC%20%D0%B0%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%234A9EF5%22%2C%22theme_color%22%3A%22%234A9EF5%22%7D">
+<title>Кянкс</title>
+<script>
+window.addEventListener('load', function setupPWA(){
+  try{
+    const c=document.createElement('canvas');c.width=180;c.height=180;
+    const x=c.getContext('2d');
+    x.fillStyle='#4A9EF5';x.fillRect(0,0,180,180);
+    x.fillStyle='#2563AB';x.fillRect(0,164,180,16);
+    x.fillStyle='#FFFFFF';x.strokeStyle='#FFFFFF';x.lineWidth=6;x.lineJoin='round';
+    x.font='900 110px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Mshtakan",Arial,sans-serif';
+    x.textAlign='center';x.textBaseline='middle';
+    x.fillText('Կ',90,84);x.strokeText('Կ',90,84);
+    const url=c.toDataURL('image/png');
+    ['apple-touch-icon','apple-touch-icon-precomposed','icon'].forEach(rel=>{
+      const l=document.createElement('link');l.rel=rel;l.href=url;document.head.appendChild(l);
+    });
+  }catch(e){}
+});
+</script>
+<style>
+:root{--bg-app:#F7F2E8;--bg-card:#FFFFFF;--border-soft:#EDE7DA;--border-strong:#E5DFD2;--border-path:#D4CFC4;--text-primary:#3D3A36;--text-secondary:#9B9186;--text-muted:#B5AFA4;--accent:#4A9EF5;--accent-dark:#2563AB;--accent-bg:#D6E9FD;--accent-text:#2563AB;--accent-soft-bg:#F0F7FF;--success:#58CC02;--success-dark:#46A302;--success-bg:#D7FFB8;--success-text:#3A7D02;--error:#FF4B4B;--error-dark:#C62828;--error-bg:#FFE2E2;--error-text:#C62828;--disabled-bg:#D4CFC4;--disabled-border:#B5AFA4;--bg-board:#E6D8BF;--bg-board-border:#C9B795;--bg-point:#F5EDDD;--bg-bar:#CDB894;--checker-w:#FFFFFF;--checker-w-border:#B5A58A;--checker-b:#4A4A4A;--checker-b-border:#2A2A2A;--bg-status-text:#6B655D;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#F0F7FF;--wotd-border:#D6E9FD;}
+body.dark{--bg-app:#1A1A1D;--bg-card:#2A2A2E;--border-soft:#3A3A3F;--border-strong:#454549;--border-path:#454549;--text-primary:#F0EDE5;--text-secondary:#A0A0A5;--text-muted:#6B6B70;--accent:#4A9EF5;--accent-dark:#2563AB;--accent-bg:#1E3A5C;--accent-text:#A8CDF5;--accent-soft-bg:#1E2A3C;--success:#58CC02;--success-dark:#46A302;--success-bg:#2D4A15;--success-text:#7ED321;--error:#FF4B4B;--error-dark:#C62828;--error-bg:#4A1E1E;--error-text:#FF7B7B;--disabled-bg:#3A3A3F;--disabled-border:#55555A;--bg-board:#3A3225;--bg-board-border:#5A4A35;--bg-point:#4A3F2F;--bg-bar:#3A2A1A;--checker-w:#F0F0E0;--checker-w-border:#8A7A60;--checker-b:#1A1A1A;--checker-b-border:#0A0A0A;--bg-status-text:#A8A095;--wotd-grad-1:#2A2A2E;--wotd-grad-2:#1E3A5C;--wotd-border:#2563AB;}
+body.theme-sunset{--bg-app:#FFF1E6;--bg-card:#FFFFFF;--border-soft:#F5DEC8;--border-strong:#E8C9A5;--border-path:#E0BFA0;--text-primary:#4A2C1A;--text-secondary:#A68872;--text-muted:#C0A28C;--accent:#FF6B4A;--accent-dark:#C44225;--accent-bg:#FFE4DC;--accent-text:#C44225;--accent-soft-bg:#FFF0E8;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#FFE8DD;--wotd-border:#FFC9B5;--disabled-bg:#E0BFA0;--disabled-border:#C0A280;}
+body.theme-ocean{--bg-app:#E8F4F8;--bg-card:#FFFFFF;--border-soft:#C8DDE5;--border-strong:#B8D0DA;--border-path:#A8C0CC;--text-primary:#1A3A4A;--text-secondary:#6E93A5;--text-muted:#9BB5C2;--accent:#2E86AB;--accent-dark:#1A5D7E;--accent-bg:#DCEFF5;--accent-text:#1A5D7E;--accent-soft-bg:#E8F4F8;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#DCEEF5;--wotd-border:#A8C8D5;--disabled-bg:#A8C0CC;--disabled-border:#8CA5B0;}
+body.theme-forest{--bg-app:#EAF5E5;--bg-card:#FFFFFF;--border-soft:#D4E5C8;--border-strong:#C4D9B4;--border-path:#B0C9A0;--text-primary:#2A3A24;--text-secondary:#708C64;--text-muted:#96AC8A;--accent:#3A8A3A;--accent-dark:#235823;--accent-bg:#D8ECD0;--accent-text:#235823;--accent-soft-bg:#E4F2DC;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#DFF0D5;--wotd-border:#B0CCA0;--disabled-bg:#B0C9A0;--disabled-border:#90A880;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-app);color:var(--text-primary);overflow:hidden;overscroll-behavior:none;transition:background .3s,color .3s;}
+#app{height:100vh;height:100dvh;max-width:500px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:var(--bg-app);}
+.header{padding:calc(12px + env(safe-area-inset-top)) 18px 12px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border-bottom:2px solid var(--border-soft);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{width:36px;height:36px;background:var(--accent);border-radius:10px;border-bottom:3px solid var(--accent-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:900;}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:-.3px;}
+.header-right{display:flex;gap:8px;align-items:center;}
+.xp-badge{background:var(--bg-app);padding:6px 12px;border-radius:20px;font-weight:800;font-size:13px;color:var(--accent);}
+.avatar-chip{width:34px;height:34px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--border-soft);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+.content{flex:1;overflow-y:auto;padding:16px 18px 24px;-webkit-overflow-scrolling:touch;}
+.nav{display:flex;background:var(--bg-card);border-top:2px solid var(--border-soft);padding:6px 4px calc(10px + env(safe-area-inset-bottom));gap:2px;flex-shrink:0;}
+.nav-btn{flex:1;background:none;border:none;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--text-secondary);font-weight:800;border-radius:12px;}
+.nav-btn.active{color:var(--accent);background:var(--accent-soft-bg);}
+.nav-icon{font-size:20px;line-height:1;}.nav-label{font-size:10px;}
+.daily-card{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:12px 16px;background:var(--bg-card);border-radius:16px;border:2px solid var(--border-soft);border-bottom-width:4px;}
+.daily-item{display:flex;align-items:center;gap:8px;}
+.daily-val{font-size:18px;font-weight:900;color:var(--accent);}
+.daily-lbl{font-size:11px;font-weight:800;color:var(--text-secondary);text-transform:uppercase;}
+.wotd-card{margin-bottom:16px;padding:12px 16px;background:linear-gradient(135deg,var(--wotd-grad-1) 0%,var(--wotd-grad-2) 100%);border-radius:16px;border:2px solid var(--wotd-border);border-bottom-width:4px;}
+.wotd-label{font-size:10px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.wotd-content{display:flex;align-items:center;gap:12px;}
+.wotd-emoji{font-size:32px;}.wotd-hy{font-size:18px;font-weight:900;}
+.wotd-cy{font-size:13px;color:var(--text-secondary);font-weight:700;}
+.wotd-ru{font-size:13px;color:var(--accent);font-weight:800;}
+.alphabet-card{display:flex;align-items:center;gap:12px;background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:16px;padding:14px;margin-bottom:16px;cursor:pointer;}
+.alphabet-card:active{transform:translateY(2px);border-bottom-width:2px;}
+.alphabet-card-icon{font-size:32px;}
+.alphabet-card-info{flex:1;}
+.alphabet-card-title{font-size:15px;font-weight:900;}
+.alphabet-card-desc{font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:2px;}
+.alphabet-card-arrow{font-size:20px;color:var(--text-muted);}
+.unit-header{margin:22px 0 14px;padding:12px 16px;background:var(--accent);border-bottom:4px solid var(--accent-dark);border-radius:16px;color:#fff;}
+.unit-header .u-num{font-size:11px;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.5px;}
+.unit-header .u-title{font-size:17px;font-weight:900;margin-top:2px;}
+.path{display:flex;flex-direction:column;align-items:center;}
+.lesson-node{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;position:relative;z-index:1;}
+.lesson-node.locked{cursor:not-allowed;}
+.node-circle{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--bg-card);border:2px solid var(--border-strong);border-bottom:5px solid var(--border-path);transition:transform .1s;}
+.lesson-node:not(.locked):active .node-circle{transform:translateY(2px);border-bottom-width:3px;}
+.node-circle.done{background:var(--success);border-color:var(--success-dark);color:#fff;font-weight:900;}
+.node-circle.current{background:var(--accent);border-color:var(--accent-dark);color:#fff;animation:pulse 1.7s infinite;}
+.node-circle.locked{background:var(--border-soft);border-color:var(--border-path);color:var(--text-muted);font-size:24px;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,158,245,.45);}70%{box-shadow:0 0 0 14px rgba(74,158,245,0);}100%{box-shadow:0 0 0 0 rgba(74,158,245,0);}}
+.node-title{font-size:12px;font-weight:800;color:var(--text-secondary);text-align:center;max-width:140px;}
+.lesson-node.current .node-title{color:var(--accent);}
+.lesson-node.done .node-title{color:var(--success);}
+.lesson-node.locked .node-title{color:var(--text-muted);}
+.connector{width:4px;height:24px;background:repeating-linear-gradient(to bottom,var(--border-path) 0 6px,transparent 6px 12px);}
+.connector.done{background:repeating-linear-gradient(to bottom,var(--success) 0 6px,transparent 6px 12px);}
+.lesson-screen{flex:1;display:flex;flex-direction:column;background:var(--bg-app);min-height:0;}
+.lesson-top{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;background:var(--bg-card);border-bottom:2px solid var(--border-soft);flex-shrink:0;}
+.close-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-muted);width:30px;}
+.progress-bar{flex:1;height:14px;background:var(--border-soft);border-radius:7px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:7px;transition:width .3s;}
+.question-count{font-size:13px;font-weight:800;color:var(--text-secondary);}
+.combo-badge{background:linear-gradient(135deg,#FF9800 0%,#F57C00 100%);color:#fff;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:900;white-space:nowrap;animation:comboPulse .4s;}
+@keyframes comboPulse{0%{transform:scale(.6);}60%{transform:scale(1.15);}100%{transform:scale(1);}}
+.question-area{flex:1;padding:18px 18px 10px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;}
+.question-prompt{font-size:12px;font-weight:900;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.6px;}
+.prompt-card{background:var(--bg-card);border-radius:20px;border:2px solid var(--border-soft);padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;}
+.prompt-emoji{font-size:52px;line-height:1;}
+.prompt-ru{font-size:24px;font-weight:900;color:var(--text-primary);}
+.prompt-hy{font-size:clamp(22px,7vw,32px);font-weight:900;color:var(--text-primary);}
+.prompt-translit{font-size:15px;font-weight:700;color:var(--accent);}
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{padding:14px 12px;background:var(--bg-card);border:2px solid var(--border-strong);border-bottom-width:4px;border-radius:14px;font-size:16px;font-weight:800;color:var(--text-primary);cursor:pointer;text-align:center;transition:all .1s;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.option small{font-size:12px;font-weight:700;color:var(--text-secondary);}
+.option:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;}
+.option.selected{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);}
+.option.correct{background:var(--success-bg);border-color:var(--success);color:var(--success-text);}
+.option.wrong{background:var(--error-bg);border-color:var(--error);color:var(--error-text);}
+.option:disabled{cursor:default;}
+.tile-tray{min-height:56px;padding:8px;background:var(--bg-card);border:2px dashed var(--border-path);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;}
+.tile-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.tile{padding:10px 14px;background:var(--bg-card);border:2px solid var(--border-strong);border-bottom-width:4px;border-radius:12px;font-size:16px;font-weight:800;color:var(--text-primary);cursor:pointer;user-select:none;}
+.tile:active{transform:translateY(2px);border-bottom-width:2px;}
+.tile.used{visibility:hidden;}
+.bottom-bar{padding:12px 18px calc(22px + env(safe-area-inset-bottom));background:var(--bg-app);border-top:2px solid var(--border-soft);flex-shrink:0;}
+.feedback{text-align:center;font-weight:800;font-size:15px;margin-bottom:10px;min-height:22px;}
+.feedback.correct{color:var(--success-text);}.feedback.wrong{color:var(--error-text);}
+.feedback.hidden{visibility:hidden;}
+.btn-3d{width:100%;padding:17px;background:var(--accent);color:#fff;border:none;border-bottom:5px solid var(--accent-dark);border-radius:16px;font-size:15px;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:transform .1s,border-bottom-width .1s,background .15s;}
+.btn-3d:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px;}
+.btn-3d:disabled{background:var(--disabled-bg);border-bottom-color:var(--disabled-border);cursor:not-allowed;}
+.btn-3d.wrong-style{background:var(--error);border-bottom-color:var(--error-dark);}
+.result-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));text-align:center;gap:8px;overflow-y:auto;background:var(--bg-app);}
+.result-emoji{font-size:86px;}
+.result-title{font-size:25px;font-weight:900;color:var(--accent);}
+.result-sub{color:var(--text-secondary);font-size:14px;margin-bottom:10px;font-weight:700;}
+.result-stats{display:flex;gap:10px;margin:10px 0 24px;width:100%;max-width:340px;}
+.result-stat{flex:1;background:var(--bg-card);border:2px solid var(--border-soft);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.result-stat .val{font-size:21px;font-weight:900;}
+.result-stat .lbl{font-size:10px;color:var(--text-secondary);text-transform:uppercase;font-weight:800;}
+.recap-card{background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:18px;padding:16px;margin:8px 0;width:100%;max-width:380px;}
+.recap-title{font-size:12px;font-weight:900;color:var(--text-secondary);text-transform:uppercase;margin-bottom:10px;}
+.recap-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft);}
+.recap-item:last-child{border-bottom:none;}
+.recap-emoji{font-size:22px;}.recap-main{flex:1;text-align:left;}
+.recap-hy{font-size:15px;font-weight:900;}.recap-cy{font-size:12px;color:var(--text-secondary);font-weight:700;}
+.recap-ru{font-size:13px;color:var(--accent);font-weight:800;text-align:right;}
+.tab-page h2{font-size:20px;font-weight:900;margin-bottom:14px;}
+.muted{color:var(--text-secondary);font-weight:700;font-size:14px;line-height:1.4;}
+.card{background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:18px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.card-emoji{font-size:52px;}.card-title{font-size:18px;font-weight:900;}
+.card-text{color:var(--text-secondary);font-weight:700;font-size:14px;margin-bottom:8px;}
+.dict-list{display:flex;flex-direction:column;gap:8px;}
+.dict-item{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:2px solid var(--border-soft);border-radius:14px;padding:10px 12px;}
+.dict-emoji{font-size:22px;}.dict-main{flex:1;min-width:0;}
+.dict-hy{font-size:16px;font-weight:900;}.dict-cy{font-size:12px;color:var(--accent);font-weight:700;}
+.dict-ru{font-size:14px;font-weight:800;color:var(--text-primary);text-align:right;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.prof-card{background:var(--bg-card);border:2px solid var(--border-soft);border-radius:14px;padding:14px;text-align:center;}
+.prof-val{font-size:22px;font-weight:900;color:var(--accent);}
+.prof-lbl{font-size:10px;font-weight:800;color:var(--text-secondary);text-transform:uppercase;}
+.prof-card-wide{grid-column:span 2;}
+.level-badge{font-size:18px;font-weight:900;color:var(--accent);margin-bottom:4px;}
+.level-bar{height:10px;background:var(--border-soft);border-radius:5px;overflow:hidden;width:100%;margin:6px 0;}
+.level-bar div{height:100%;background:var(--accent);transition:width .3s;}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.ach-card{background:var(--bg-app);border:2px solid var(--border-strong);border-radius:12px;padding:10px 4px;text-align:center;opacity:.4;}
+.ach-card.unlocked{opacity:1;background:var(--bg-card);border-color:var(--success);}
+.ach-icon{font-size:24px;}.ach-title{font-size:9px;font-weight:800;color:var(--text-secondary);margin-top:4px;line-height:1.2;}
+.avatar-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px;}
+.avatar-option{background:var(--bg-card);border:2px solid var(--border-soft);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;}
+.avatar-option.locked{opacity:.45;cursor:not-allowed;}
+.avatar-option.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);}
+.avatar-emoji{font-size:24px;}.avatar-name{font-size:8px;font-weight:800;color:var(--text-secondary);}
+.theme-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.theme-option{background:var(--bg-card);border:2px solid var(--border-soft);border-radius:12px;padding:8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;}
+.theme-option.locked{opacity:.5;cursor:not-allowed;}
+.theme-option.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);}
+.theme-swatch{width:100%;height:40px;border-radius:8px;border:2px solid;display:flex;align-items:center;justify-content:center;}
+.theme-swatch-dot{width:20px;height:20px;border-radius:50%;}
+.theme-name{font-size:11px;font-weight:800;color:var(--text-primary);}
+.theme-unlock{font-size:9px;color:var(--text-secondary);font-weight:700;}
+.dialect-picker{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.dialect-option{display:flex;align-items:center;gap:12px;background:var(--bg-card);border:2px solid var(--border-soft);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .1s;}
+.dialect-option:active{transform:translateY(2px);}
+.dialect-option.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft-bg);}
+.dialect-icon{font-size:26px;flex-shrink:0;}
+.dialect-info{flex:1;text-align:left;}
+.dialect-name{font-size:15px;font-weight:900;color:var(--text-primary);}
+.dialect-desc{font-size:11px;font-weight:700;color:var(--text-secondary);margin-top:2px;}
+.dialect-check{font-size:18px;color:var(--accent);}
+.achievement-toast{position:fixed;top:calc(20px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-140px);background:var(--bg-card);border:2px solid var(--success);border-bottom-width:4px;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:1000;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.34,1.56,.64,1);max-width:88%;}
+.achievement-toast.show{transform:translateX(-50%) translateY(0);}
+.toast-icon{font-size:28px;flex-shrink:0;}
+.toast-title{font-weight:900;font-size:14px;color:var(--text-primary);}
+.toast-desc{font-size:12px;color:var(--text-secondary);font-weight:700;}
+.loading-screen{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;background:#4A9EF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:9999;opacity:1;transition:opacity .3s ease;}
+.loading-screen.hide{opacity:0;pointer-events:none;}
+.loading-logo{width:104px;height:104px;background:#fff;border-radius:28px;border-bottom:6px solid rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#4A9EF5;font-size:60px;font-weight:900;animation:loadingPop .5s cubic-bezier(.34,1.56,.64,1);}
+.loading-name{color:#fff;font-size:30px;font-weight:900;letter-spacing:-.5px;animation:loadingPop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes loadingPop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.alphabet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.letter-tile{background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;}
+.letter-tile:active{transform:translateY(2px);border-bottom-width:2px;}
+.letter-glyph{font-size:22px;font-weight:900;color:var(--text-primary);line-height:1.1;}
+.letter-ru{font-size:11px;color:var(--text-secondary);font-weight:700;margin-top:4px;}
+.letter-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:2000;padding:24px;}
+.letter-modal{background:var(--bg-card);border-radius:24px;padding:28px 24px;max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;border:2px solid var(--border-soft);border-bottom-width:4px;}
+.letter-big{font-size:56px;font-weight:900;color:var(--accent);line-height:1.1;}
+.letter-label{font-size:20px;font-weight:800;color:var(--text-primary);}
+.letter-translit{font-size:13px;color:var(--text-secondary);font-weight:700;font-style:italic;}
+.letter-example{background:var(--accent-soft-bg);border-radius:12px;padding:12px;margin-top:4px;}
+.letter-example-label{font-size:10px;font-weight:900;color:var(--accent);text-transform:uppercase;margin-bottom:4px;}
+.letter-example-text{font-size:14px;color:var(--text-primary);font-weight:700;}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.match-tile{padding:12px 8px;background:var(--bg-card);border:2px solid var(--border-strong);border-bottom-width:4px;border-radius:12px;font-size:14px;font-weight:800;color:var(--text-primary);cursor:pointer;text-align:center;transition:all .15s;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.match-tile small{font-size:10px;color:var(--text-secondary);font-weight:700;}
+.match-tile.hy{background:var(--accent-soft-bg);border-color:var(--accent-bg);}
+.match-tile.selected{background:var(--accent-bg);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;}
+.match-tile.matched{opacity:.15;pointer-events:none;transform:scale(.9);}
+.match-tile.wrong{background:var(--error-bg);border-color:var(--error);animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.bg-wrap{display:flex;flex-direction:column;gap:10px;}
+.bg-topinfo{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:var(--bg-status-text);}
+.bg-turn{background:var(--accent);color:#fff;padding:5px 12px;border-radius:12px;font-size:12px;font-weight:900;}
+.bg-board{background:var(--bg-board);border:3px solid var(--bg-board-border);border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:6px;}
+.bg-row{display:flex;gap:4px;align-items:stretch;}
+.bg-half{display:flex;gap:3px;flex:1;min-width:0;}
+.bg-point{flex:1;min-width:0;background:var(--bg-point);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 0;position:relative;cursor:pointer;min-height:112px;}
+.bg-point.bottom{justify-content:flex-end;}
+.bg-checkers{display:flex;flex-direction:column;gap:2px;align-items:center;}
+.checker{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--checker-w-border);flex-shrink:0;}
+.checker.W{background:var(--checker-w);}
+.checker.B{background:var(--checker-b);border-color:var(--checker-b-border);}
+.checker-more{font-size:8px;font-weight:900;color:var(--bg-status-text);}
+.bg-num{position:absolute;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:var(--text-muted);}
+.bg-point.top .bg-num{bottom:2px;}.bg-point.bottom .bg-num{top:2px;}
+.bg-point.dest{background:var(--accent-bg);box-shadow:inset 0 0 0 2px var(--accent);}
+.bg-point.sel{background:var(--accent-bg);box-shadow:inset 0 0 0 2px var(--accent-dark);}
+.bg-bar{width:22px;flex-shrink:0;background:var(--bg-bar);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 0;gap:2px;cursor:pointer;}
+.bg-bar.bottom{justify-content:flex-end;}
+.bg-bar.sel{background:var(--accent-bg);box-shadow:inset 0 0 0 2px var(--accent-dark);}
+.bg-status{text-align:center;font-weight:800;color:var(--bg-status-text);font-size:14px;min-height:20px;}
+.bg-dice-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+.bg-dice{display:flex;gap:6px;}
+.die{width:32px;height:32px;background:var(--bg-card);border:2px solid var(--border-path);border-bottom-width:4px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:var(--text-primary);}
+.die.empty{opacity:.4;}
+.bg-roll-btn{max-width:150px;padding:14px;}
+.writing-stage{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:0 auto;background:var(--bg-card);border:2px solid var(--border-soft);border-radius:20px;overflow:hidden;}
+.writing-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2;}
+.writing-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:180px;font-weight:900;color:var(--border-soft);pointer-events:none;opacity:.6;user-select:none;z-index:1;}
+.culture-list{display:flex;flex-direction:column;gap:10px;}
+.culture-card{display:flex;align-items:center;gap:12px;background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s;}
+.culture-card:active{transform:translateY(2px);border-bottom-width:2px;}
+.culture-icon{font-size:32px;}
+.culture-info{flex:1;text-align:left;}
+.culture-title{font-size:15px;font-weight:900;}
+.culture-desc{font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:2px;}
+.culture-arrow{font-size:20px;color:var(--text-muted);}
+.dialog-line{padding:12px 0;border-bottom:1px solid var(--border-soft);text-align:left;}
+.dialog-line:last-child{border-bottom:none;}
+.dialog-speaker{font-size:11px;font-weight:900;color:var(--accent);text-transform:uppercase;margin-bottom:4px;}
+.dialog-hy{font-size:17px;font-weight:900;}
+.dialog-cy{font-size:13px;color:var(--text-secondary);font-weight:700;font-style:italic;}
+.dialog-ru{font-size:14px;color:var(--text-primary);font-weight:700;margin-top:4px;}
+.fact-text{font-size:15px;line-height:1.5;font-weight:600;text-align:left;}
+.grammar-rule{background:var(--bg-card);border:2px solid var(--border-soft);border-bottom-width:4px;border-radius:14px;padding:14px;text-align:left;}
+.grammar-rule-h{font-size:13px;font-weight:900;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px;}
+.grammar-rule-t{font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.55;}
+</style>
+</head>
+<body>
+<div id="boot" class="loading-screen">
+  <div class="loading-logo">Կ</div>
+  <div class="loading-name">Кянкс</div>
+</div>
+<div id="app"></div>
+<script>
+const ALPHABET=[
+{up:'Ա',low:'ա',ru:'а',tr:'a',ex:'Արև (арев) — солнце'},
+{up:'Բ',low:'բ',ru:'б',tr:'b',ex:'Բարև (барев) — привет'},
+{up:'Գ',low:'գ',ru:'г',tr:'g',ex:'Գնալ (гнал) — идти'},
+{up:'Դ',low:'դ',ru:'д',tr:'d',ex:'Դուռ (дурр) — дверь'},
+{up:'Ե',low:'ե',ru:'е / йе',tr:'ye / e',ex:'Ես (ес) — я'},
+{up:'Զ',low:'զ',ru:'з',tr:'z',ex:'Զանգ (занг) — звонок'},
+{up:'Է',low:'է',ru:'э',tr:'e',ex:'Էջ (эдж) — страница'},
+{up:'Ը',low:'ը',ru:'ы (краткое)',tr:'y / ə',ex:'Ինը (инэ) — девять'},
+{up:'Թ',low:'թ',ru:'т (придых.)',tr:"t'",ex:'Թեյ (тей) — чай'},
+{up:'Ժ',low:'ժ',ru:'ж',tr:'zh',ex:'Ժամ (жам) — час'},
+{up:'Ի',low:'ի',ru:'и',tr:'i',ex:'Ինը (инэ) — девять'},
+{up:'Լ',low:'լ',ru:'л',tr:'l',ex:'Լավ (лав) — хорошо'},
+{up:'Խ',low:'խ',ru:'х',tr:'kh',ex:'Խոսել (хосел) — говорить'},
+{up:'Ծ',low:'ծ',ru:'ц',tr:'ts',ex:'Ծառ (царр) — дерево'},
+{up:'Կ',low:'կ',ru:'к',tr:'k',ex:'Կատու (кату) — кошка'},
+{up:'Հ',low:'հ',ru:'h (англ.)',tr:'h',ex:'Հաց (хац) — хлеб'},
+{up:'Ձ',low:'ձ',ru:'дз',tr:'dz',ex:'Ձի (дзи) — лошадь'},
+{up:'Ղ',low:'ղ',ru:'гх (гортан.)',tr:'gh',ex:'Ղեկավար (гекавар) — руководитель'},
+{up:'Ճ',low:'ճ',ru:'ч (мягк.)',tr:'ch',ex:'Ճաշ (чаш) — обед'},
+{up:'Մ',low:'մ',ru:'м',tr:'m',ex:'Մայր (майр) — мама'},
+{up:'Յ',low:'յ',ru:'й',tr:'y',ex:'Յոթ (йот) — семь'},
+{up:'Ն',low:'ն',ru:'н',tr:'n',ex:'Նա (на) — он / она'},
+{up:'Շ',low:'շ',ru:'ш',tr:'sh',ex:'Շուն (шун) — собака'},
+{up:'Ո',low:'ո',ru:'во / о',tr:'vo / o',ex:'Ոչ (воч) — нет'},
+{up:'Չ',low:'չ',ru:'ч (придых.)',tr:"ch'",ex:'Չորս (чорс) — четыре'},
+{up:'Պ',low:'պ',ru:'п',tr:'p',ex:'Պապիկ (папик) — дедушка'},
+{up:'Ջ',low:'ջ',ru:'дж',tr:'j',ex:'Ջուր (жур) — вода'},
+{up:'Ռ',low:'ռ',ru:'р (раскат.)',tr:'rr',ex:'Ռուս (рус) — русский'},
+{up:'Ս',low:'ս',ru:'с',tr:'s',ex:'Սար (сар) — гора'},
+{up:'Վ',low:'վ',ru:'в',tr:'v',ex:'Վեց (вец) — шесть'},
+{up:'Տ',low:'տ',ru:'т',tr:'t',ex:'Տուն (тун) — дом'},
+{up:'Ր',low:'ր',ru:'р (мягк.)',tr:'r',ex:'Րոպե (ропе) — минута'},
+{up:'Ց',low:'ց',ru:'ц (придых.)',tr:"ts'",ex:'Ցտեսություն (цтесутюн) — пока'},
+{up:'Ու',low:'ու',ru:'у',tr:'u',ex:'Ուտել (утел) — есть'},
+{up:'Փ',low:'փ',ru:'п (придых.)',tr:"p'",ex:'Փողոց (похоц) — улица'},
+{up:'Ք',low:'ք',ru:'к (придых.)',tr:"k'",ex:'Քույր (куйр) — сестра'},
+{up:'Օ',low:'օ',ru:'о',tr:'o',ex:'Օդ (од) — воздух'},
+{up:'Ֆ',low:'ֆ',ru:'ф',tr:'f',ex:'Ֆուտբոլ (футбол) — футбол'}];
+
+const CULTURE_ITEMS=[
+{id:'cafe',kind:'dialog',icon:'☕',title:'В кафе',desc:'Заказ напитка',lines:[
+{speaker:'Официант',hy:'Բարև ձեզ, ի՞նչ կցանկանաք։',cy:'барев дзез, инч кцанканак',ru:'Здравствуйте, что желаете?'},
+{speaker:'Гость',hy:'Մեկ սուրճ, խնդրում եմ։',cy:'мек сурч, хндрум эм',ru:'Один кофе, пожалуйста.'},
+{speaker:'Официант',hy:'Խնդրեմ։',cy:'хндрем',ru:'Пожалуйста.'},
+{speaker:'Гость',hy:'Շնորհակալություն։',cy:'шноракалутюн',ru:'Спасибо.'}]},
+{id:'market',kind:'dialog',icon:'🍎',title:'На рынке',desc:'Покупка фруктов',lines:[
+{speaker:'Продавец',hy:'Բարև ձեզ։ Ի՞նչ եք ուզում։',cy:'барев дзез, инч ек узум',ru:'Здравствуйте! Что хотите?'},
+{speaker:'Покупатель',hy:'Մեկ կիլո խնձոր։',cy:'мек кило хндзор',ru:'Один килограмм яблок.'},
+{speaker:'Продавец',hy:'Խնդրեմ։',cy:'хндрем',ru:'Пожалуйста.'},
+{speaker:'Покупатель',hy:'Շնորհակալություն։',cy:'шноракалутюн',ru:'Спасибо.'}]},
+{id:'meet',kind:'dialog',icon:'👋',title:'Знакомство',desc:'Как дела?',lines:[
+{speaker:'А',hy:'Բարև։ Ինչպե՞ս ես։',cy:'барев, инчпес ес',ru:'Привет. Как ты?'},
+{speaker:'Б',hy:'Լավ եմ, շնորհակալություն։ Դու՞։',cy:'лав эм, шноракалутюн, ду',ru:'Хорошо, спасибо. А ты?'},
+{speaker:'А',hy:'Ես էլ լավ։',cy:'ес эл лав',ru:'Я тоже хорошо.'}]},
+{id:'alphabet',kind:'fact',icon:'📜',title:'Армянский алфавит',text:'Создан Месропом Маштоцем в 405 году. 38 букв. Алфавит почти не менялся 1600 лет — один из самых стабильных в мире.'},
+{id:'yerevan',kind:'fact',icon:'🏙️',title:'Ереван',text:'Столица Армении, один из древнейших городов мира — основан в 782 году до н.э., на 29 лет раньше Рима. Название происходит от армянского «еревал» — «появился».'},
+{id:'lavash',kind:'fact',icon:'🍞',title:'Лаваш',text:'Тонкий хлеб, выпекаемый в тонире (глиняной печи). В 2014 году внесён в список нематериального культурного наследия ЮНЕСКО.'},
+{id:'apricot',kind:'fact',icon:'🍑',title:'Абрикос',text:'Армянское название абрикоса — ծիրան (циран). Латинское название — Prunus armeniaca — «армянская слива».'},
+{id:'vardavar',kind:'fact',icon:'💦',title:'Вардавар',text:'Праздник Преображения Господня, отмечается летом. Главная традиция — обливать друг друга водой. Считается, что в этот день нельзя обижаться.'},
+{id:'trndez',kind:'fact',icon:'🔥',title:'Трндез',text:'Праздник влюблённых и огня, отмечается в феврале. Молодожёны прыгают через костёр — считается, что это приносит счастье.'},
+{id:'khachkar',kind:'fact',icon:'🪨',title:'Хачкары',text:'Армянские каменные кресты-стелы с резьбой. В Армении их более 50 000. Каждый хачкар уникален — повторяющихся нет.'}];
+
+const GRAMMAR=[
+{id:'punct',icon:'❗',title:'Знаки препинания',desc:'Точка, запятая, вопрос, восклицание',
+rules:[
+{h:'Точка — ։',t:'В армянском точка выглядит как «։» (U+0589) и ставится в конце предложения. Например: Ես լավ եմ։ — Я хорошо.'},
+{h:'Запятая — ՝',t:'Армянская запятая — «՝» (U+055D). Ставится внутри предложения. Например: Բարև, ինչպե՞ս ես։'},
+{h:'Вопросительный знак — ՞',t:'Ставится НАД ударной гласной вопросительного слова. Например: Ինչպե՞ս ես։ (Как ты?).'},
+{h:'Восклицательный знак — ՜',t:'Ставится над словом: Բարև՜ — Привет!'},
+{h:'Тире — ֊',t:'Армянское тире — «֊» (U+058A), используется в диалогах.'}]},
+{id:'vowels',icon:'🔤',title:'Гласные и согласные',desc:'8 гласных, 30 согласных',
+rules:[
+{h:'8 гласных',t:'Ա(а), Է(э), Ի(и), Ո(о/во), Ու(у), Ը(ы), Ե(е/йе), Օ(о).'},
+{h:'30 согласных',t:'Բ, Գ, Դ, Զ, Թ, Ժ, Լ, Խ, Ծ, Կ, Հ, Ձ, Ղ, Ճ, Մ, Յ, Ն, Շ, Չ, Պ, Ջ, Ռ, Ս, Վ, Տ, Ր, Ց, Փ, Ք, Ֆ.'},
+{h:'Буква Ու',t:'Пишется как две буквы: Ո + ւ. Читается как «у». Например: Ուտել (утел) — есть.'},
+{h:'Лигатура և',t:'Сочетание ե + ւ = և, читается «ев» или «е». Например: և (ев) — и.'}]},
+{id:'verb',icon:'🏃',title:'Глаголы: настоящее время',desc:'Спряжение глагола «быть»',
+rules:[
+{h:'Глагол «быть» (լինել)',t:'ես եմ (я есть) → я; դու ես (ты есть) → ты; նա է (он/она есть) → он/она; մենք ենք (мы) → мы; դուք եք (вы) → вы; նրանք են (они) → они.'},
+{h:'Пример',t:'Ես ուսուցիչ եմ։ — Я учитель. Նա բժիշկ է։ — Он врач. Մենք ուսանող ենք։ — Мы студенты.'},
+{h:'Порядок слов',t:'В армянском глагол-связка ставится в конце: Ես լավ եմ (Я хорошо есть).'},
+{h:'Отрицание',t:'Չ- + глагол: Ես չեմ (я не есть), Նա չի (он не есть). Пример: Ես չգիտեմ — Я не знаю.'}]},
+{id:'plural',icon:'👥',title:'Множественное число',desc:'-եր и -ներ',
+rules:[
+{h:'Суффикс -եր',t:'Добавляется к словам, оканчивающимся на согласную: տուն (дом) → տներ (дома).'},
+{h:'Суффикс -ներ',t:'Добавляется к словам, оканчивающимся на гласную: երեխա (ребёнок) → երեխաներ (дети).'},
+{h:'Примеры',t:'գիրք (книга) → գրքեր (книги); մարդ (человек) → մարդիկ (люди — исключение); քույր (сестра) → քույրեր (сёстры).'},
+{h:'После числительных',t:'После числа существительное ставится в единственном числе: երեք տուն (три дома, букв. «три дом»).'}]},
+{id:'articles',icon:'📖',title:'Артикли и определённость',desc:'Как выразить «этот»',
+rules:[
+{h:'Определённый артикль -ը / -ն',t:'Присоединяется к концу слова: տունը (дом-тот), քաղաքը (город-тот).'},
+{h:'После гласной',t:'Если слово оканчивается на гласную, используется -ն: երեխան (ребёнок-тот).'},
+{h:'Неопределённость',t:'Без артикля — неопределённое: տուն = дом (какой-то дом).'},
+{h:'Указательные',t:'սա (это), դա (то), նա (он/она).'}]},
+{id:'cases',icon:'📐',title:'Падежи',desc:'7 падежей армянского',
+rules:[
+{h:'7 падежей',t:'Именительный, родительный, дательный, винительный, отложительный (аблатив), творительный, местный.'},
+{h:'Родительный -ի',t:'տան (дом) → տան (дома-принадлежность). Пример: տան դուռը (дверь дома).'},
+{h:'Дательный -ին',t:'տղա (мальчик) → տղային (мальчику).'},
+{h:'Местный -ում',t:'տուն → տանում (в доме). Երևանում (в Ереване).'},
+{h:'Отложительный -ից',t:'Երևանից (из Еревана).'}]},
+{id:'stress',icon:'🎵',title:'Ударение',desc:'Где ставить ударение',
+rules:[
+{h:'Ударение на последний слог',t:'В армянском языке ударение почти всегда падает на последний слог: բա-րե՛վ (барев), շնո-րա-կա-լու-թյո՛ւն.'},
+{h:'Безударные гласные',t:'Все гласные, кроме последней, произносятся бегло и не тянутся.'},
+{h:'Исключения',t:'Некоторые слова имеют ударение не на последнем слоге, особенно заимствованные.'}]},
+{id:'pron',icon:'🗣️',title:'Произношение',desc:'Трудные звуки',
+rules:[
+{h:'Придыхательные',t:'Թ, Չ, Ց, Փ, Ք — придыхательные варианты Т, Ч, Ц, П, К.'},
+{h:'Гортанное Ղ',t:'Ղ произносится как «гх» — гортанный звук. Ղեկավար (гекавар).'},
+{h:'Двойная Ռ',t:'Ռ — раскатистое «рр», в отличие от мягкого ր «р». Ռուս (рус) — русский.'},
+{h:'Буква Ը',t:'Ը — краткий звук «ы», почти не произносится в конце слов. Ինը (инэ) — девять.'}]}];
+
+const DIALECTS=[
+{id:'standard',icon:'📖',name:'Стандартный',desc:'Восточноармянский литературный'},
+{id:'yerevan',icon:'🏙️',name:'Ереванский',desc:'Разговорный ереванский'},
+{id:'karabakh',icon:'🏔️',name:'Карабахский',desc:'Арцахский диалект'}];
+
+const AVATARS=[
+{id:'fox',emoji:'🦊',name:'Лис',unlock:()=>true},
+{id:'cat',emoji:'🐱',name:'Кот',unlock:()=>getLessonCount()>=1},
+{id:'owl',emoji:'🦉',name:'Сова',unlock:()=>getLessonCount()>=3},
+{id:'dog',emoji:'🐶',name:'Пёс',unlock:()=>getLessonCount()>=5},
+{id:'panda',emoji:'🐼',name:'Панда',unlock:()=>getAllLearnedWords().length>=20},
+{id:'dragon',emoji:'🐉',name:'Дракон',unlock:()=>(getDailyState().streak||0)>=3},
+{id:'lion',emoji:'🦁',name:'Лев',unlock:()=>getAllLearnedWords().length>=40},
+{id:'eagle',emoji:'🦅',name:'Орёл',unlock:()=>getBgStats().wins>=2},
+{id:'crown',emoji:'👑',name:'Корона',unlock:()=>getLevelInfo().level>=5},
+{id:'rocket',emoji:'🚀',name:'Ракета',unlock:()=>Object.keys(getAchievements()).length>=5}];
+function getCurrentAvatar(){const p=loadProgress();const id=p.avatar||'fox';return AVATARS.find(a=>a.id===id)||AVATARS[0];}
+
+const THEMES=[
+{id:'light',name:'Светлая',unlock:()=>true,swatchBg:'#F7F2E8',swatchAccent:'#4A9EF5'},
+{id:'dark',name:'Тёмная',unlock:()=>true,swatchBg:'#1A1A1D',swatchAccent:'#4A9EF5'},
+{id:'sunset',name:'Закат',unlock:()=>getXP()>=100,swatchBg:'#FFF1E6',swatchAccent:'#FF6B4A',unlockDesc:'100 XP'},
+{id:'ocean',name:'Океан',unlock:()=>getXP()>=200,swatchBg:'#E8F4F8',swatchAccent:'#2E86AB',unlockDesc:'200 XP'},
+{id:'forest',name:'Лес',unlock:()=>getXP()>=300,swatchBg:'#EAF5E5',swatchAccent:'#3A8A3A',unlockDesc:'300 XP'}];
+function applyTheme(){const p=loadProgress();const t=p.theme||'light';document.body.className='';if(t==='dark')document.body.classList.add('dark');else if(t==='sunset')document.body.classList.add('theme-sunset');else if(t==='ocean')document.body.classList.add('theme-ocean');else if(t==='forest')document.body.classList.add('theme-forest');}
+
+const UNITS=[
+{title:'Первые слова',lessons:[
+{title:'Привет',words:[{ru:'Привет',hy:'Բարև',tr:'barev',cy:'барев',em:'👋'},{ru:'Пока',hy:'Ցտեսություն',tr:'ts-tesutyun',cy:'цтесутюн',em:'🚪'},{ru:'Спасибо',hy:'Շնորհակալություն',tr:'shnorhakalutyun',cy:'шноракалутюн',em:'🙏'}]},
+{title:'Да и нет',words:[{ru:'Да',hy:'Այո',tr:'ayo',cy:'айо',em:'✅'},{ru:'Нет',hy:'Ոչ',tr:'voch',cy:'воч',em:'❌'},{ru:'Хорошо',hy:'Լավ',tr:'lav',cy:'лав',em:'👍'},{ru:'Плохо',hy:'Վատ',tr:'vat',cy:'ват',em:'👎'}]},
+{title:'Вежливость',words:[{ru:'Пожалуйста',hy:'Խնդրում եմ',tr:'khndrum em',cy:'хндрум эм',em:'🙇'},{ru:'Извини',hy:'Կներես',tr:'kneres',cy:'кнерес',em:'😔'},{ru:'Доброе утро',hy:'Բարի լույս',tr:'bari luys',cy:'бари луйс',em:'🌅'},{ru:'Спокойной ночи',hy:'Բարի գիշեր',tr:'bari gisher',cy:'бари гишер',em:'🌙'}]}]},
+{title:'Люди и числа',lessons:[
+{title:'Я и ты',words:[{ru:'Я',hy:'Ես',tr:'yes',cy:'ес',em:'🙋'},{ru:'Ты',hy:'Դու',tr:'du',cy:'ду',em:'👉'},{ru:'Он / Она',hy:'Նա',tr:'na',cy:'на',em:'🧍'},{ru:'Мы',hy:'Մենք',tr:'menk',cy:'менк',em:'👥'}]},
+{title:'Числа 1–4',words:[{ru:'Один',hy:'Մեկ',tr:'mek',cy:'мек',em:'1️⃣'},{ru:'Два',hy:'Երկու',tr:'yerku',cy:'ерку',em:'2️⃣'},{ru:'Три',hy:'Երեք',tr:'yerek',cy:'ерек',em:'3️⃣'},{ru:'Четыре',hy:'Չորս',tr:'chors',cy:'чорс',em:'4️⃣'}]},
+{title:'Числа 5–10',words:[{ru:'Пять',hy:'Հինգ',tr:'hing',cy:'хинг',em:'5️⃣'},{ru:'Шесть',hy:'Վեց',tr:'vets',cy:'вец',em:'6️⃣'},{ru:'Семь',hy:'Յոթ',tr:'yot',cy:'йот',em:'7️⃣'},{ru:'Восемь',hy:'Ութ',tr:'ut',cy:'ут',em:'8️⃣'},{ru:'Девять',hy:'Ինը',tr:'iny',cy:'инэ',em:'9️⃣'},{ru:'Десять',hy:'Տասը',tr:'tasy',cy:'тасэ',em:'🔟'}]}]},
+{title:'Еда и напитки',lessons:[
+{title:'Вода и хлеб',words:[{ru:'Вода',hy:'Ջուր',tr:'jur',cy:'жур',em:'💧'},{ru:'Хлеб',hy:'Հաց',tr:'hats',cy:'хац',em:'🍞'},{ru:'Чай',hy:'Թեյ',tr:'tey',cy:'тей',em:'🍵'},{ru:'Кофе',hy:'Սուրճ',tr:'surch',cy:'сурч',em:'☕'}]},
+{title:'Продукты',words:[{ru:'Молоко',hy:'Կաթ',tr:'kat',cy:'кат',em:'🥛'},{ru:'Яблоко',hy:'Խնձոր',tr:'khndzor',cy:'хндзор',em:'🍎'},{ru:'Мясо',hy:'Միս',tr:'mis',cy:'мис',em:'🥩'},{ru:'Фрукт',hy:'Միրգ',tr:'mirg',cy:'мирг',em:'🍇'}]}]},
+{title:'Семья',lessons:[
+{title:'Родители',words:[{ru:'Мама',hy:'Մայր',tr:'mayr',cy:'майр',em:'👩'},{ru:'Папа',hy:'Հայր',tr:'hayr',cy:'хайр',em:'👨'},{ru:'Сын',hy:'Որդի',tr:'vordi',cy:'ворди',em:'👦'},{ru:'Дочь',hy:'Դուստր',tr:'dustr',cy:'дустр',em:'👧'}]},
+{title:'Родные',words:[{ru:'Брат',hy:'Եղբայր',tr:'yeghbayr',cy:'ехбайр',em:'👬'},{ru:'Сестра',hy:'Քույր',tr:'kuyr',cy:'куйр',em:'👭'},{ru:'Бабушка',hy:'Տատիկ',tr:'tatik',cy:'татик',em:'👵'},{ru:'Дедушка',hy:'Պապիկ',tr:'papik',cy:'папик',em:'👴'}]}]},
+{title:'Цвета',lessons:[
+{title:'Основные цвета',words:[{ru:'Красный',hy:'Կարմիր',tr:'karmir',cy:'кармир',em:'🔴'},{ru:'Синий',hy:'Կապույտ',tr:'kapuyt',cy:'капуйт',em:'🔵'},{ru:'Зелёный',hy:'Կանաչ',tr:'kanach',cy:'канач',em:'🟢'},{ru:'Жёлтый',hy:'Դեղին',tr:'deghin',cy:'дехин',em:'🟡'}]},
+{title:'Другие цвета',words:[{ru:'Чёрный',hy:'Սև',tr:'sev',cy:'сев',em:'⚫'},{ru:'Белый',hy:'Սպիտակ',tr:'spitak',cy:'спитак',em:'⚪'},{ru:'Розовый',hy:'Վարդագույն',tr:'vardaguyn',cy:'вардагуйн',em:'🌸'}]}]},
+{title:'Животные',lessons:[
+{title:'Домашние',words:[{ru:'Кошка',hy:'Կատու',tr:'katu',cy:'кату',em:'🐱'},{ru:'Собака',hy:'Շուն',tr:'shun',cy:'шун',em:'🐶'},{ru:'Корова',hy:'Կով',tr:'kov',cy:'ков',em:'🐮'},{ru:'Курица',hy:'Հավ',tr:'hav',cy:'хав',em:'🐔'}]},
+{title:'Другие',words:[{ru:'Лошадь',hy:'Ձի',tr:'dzi',cy:'дзи',em:'🐴'},{ru:'Рыба',hy:'Ձուկ',tr:'dzuk',cy:'дзук',em:'🐟'},{ru:'Птица',hy:'Թռչուն',tr:'trchun',cy:'трчун',em:'🐦'},{ru:'Лев',hy:'Առյուծ',tr:'arryuts',cy:'арйуц',em:'🦁'}]}]},
+{title:'Дом и природа',lessons:[
+{title:'Дом',words:[{ru:'Дом',hy:'Տուն',tr:'tun',cy:'тун',em:'🏠'},{ru:'Дверь',hy:'Դուռ',tr:'durr',cy:'дурр',em:'🚪'},{ru:'Окно',hy:'Պատուհան',tr:'patuhan',cy:'патухан',em:'🪟'},{ru:'Стол',hy:'Սեղան',tr:'seghan',cy:'сехан',em:'🪑'}]},
+{title:'Природа',words:[{ru:'Солнце',hy:'Արև',tr:'arev',cy:'арев',em:'☀️'},{ru:'Луна',hy:'Լուսին',tr:'lusin',cy:'лусин',em:'🌙'},{ru:'Дерево',hy:'Ծառ',tr:'tsarr',cy:'царр',em:'🌳'},{ru:'Гора',hy:'Սար',tr:'sar',cy:'сар',em:'⛰️'}]}]},
+{title:'Действия',lessons:[
+{title:'Базовые глаголы',words:[{ru:'Идти',hy:'Գնալ',tr:'gnal',cy:'гнал',em:'🚶'},{ru:'Есть',hy:'Ուտել',tr:'utel',cy:'утел',em:'🍽️'},{ru:'Пить',hy:'Խմել',tr:'khmel',cy:'хмел',em:'🥤'},{ru:'Спать',hy:'Քնել',tr:'knel',cy:'кнел',em:'😴'}]},
+{title:'Общение и учёба',words:[{ru:'Говорить',hy:'Խոսել',tr:'khosel',cy:'хосел',em:'🗣️'},{ru:'Читать',hy:'Կարդալ',tr:'kardal',cy:'кардал',em:'📖'},{ru:'Писать',hy:'Գրել',tr:'grel',cy:'грел',em:'✍️'},{ru:'Любить',hy:'Սիրել',tr:'sirel',cy:'сирел',em:'❤️'}]}]},
+{title:'Город и транспорт',lessons:[
+{title:'В городе',words:[{ru:'Улица',hy:'Փողոց',tr:'poghots',cy:'похоц',em:'🛣️'},{ru:'Магазин',hy:'Խանութ',tr:'khanut',cy:'ханут',em:'🏪'},{ru:'Школа',hy:'Դպրոց',tr:'dprots',cy:'дпроц',em:'🏫'},{ru:'Парк',hy:'Այգի',tr:'aygi',cy:'айги',em:'🌲'}]},
+{title:'Транспорт',words:[{ru:'Машина',hy:'Մեքենա',tr:'mekena',cy:'мекена',em:'🚗'},{ru:'Автобус',hy:'Ավտոբուս',tr:'avtobus',cy:'автобус',em:'🚌'},{ru:'Поезд',hy:'Գնացք',tr:'gnatsk',cy:'гнацк',em:'🚆'},{ru:'Самолёт',hy:'Ինքնաթիռ',tr:'inknatir',cy:'инкнатир',em:'✈️'}]}]},
+{title:'Фразы и профессии',lessons:[
+{title:'Простые фразы',words:[{ru:'Как ты?',hy:'Ինչպես ես',tr:'inchpes es',cy:'инчпес ес',em:'🙂'},{ru:'Где ты?',hy:'Որտեղ ես',tr:'vortegh es',cy:'вортех ес',em:'📍'},{ru:'Что это?',hy:'Ինչ է սա',tr:'inch e sa',cy:'инч э са',em:'❓'},{ru:'Я не знаю',hy:'Ես չգիտեմ',tr:'yes chgitem',cy:'ес чгитем',em:'🤷'}]},
+{title:'Профессии',words:[{ru:'Учитель',hy:'Ուսուցիչ',tr:'usutsich',cy:'усуцич',em:'👨‍🏫'},{ru:'Врач',hy:'Բժիշկ',tr:'bzhishk',cy:'бжишк',em:'👨‍⚕️'},{ru:'Программист',hy:'Ծրագրավորող',tr:'tsragravorogh',cy:'цраграворог',em:'👨‍💻'},{ru:'Повар',hy:'Խոհարար',tr:'khokharar',cy:'хохарар',em:'👨‍🍳'}]}]}];
+
+const DIALECT_MAP={
+'Այո':{yerevan:['Հա','ха'],karabakh:['Հա','ха']},
+'Ոչ':{yerevan:['Չէ','че'],karabakh:['Չէ','че']},
+'Ես':{yerevan:['Էս','эс']},
+'Նա':{yerevan:['Էն','эн'],karabakh:['Նը','ны']},
+'Շնորհակալություն':{yerevan:['Մերսի','мерси']},
+'Ցտեսություն':{yerevan:['Բայ','бай']},
+'Խնդրում եմ':{yerevan:['Խնդրեմ','хндрем']},
+'Կներես':{yerevan:['Ներես','нерес']},
+'Ես չգիտեմ':{yerevan:['Էս չգիտեմ','эс чгитем']},
+'Որտեղ ես':{yerevan:['Ուր ես','ур ес'],karabakh:['Ուր ես','ур ес']},
+'Ինչ է սա':{yerevan:['Ինչ է էս','инч э эс'],karabakh:['Ինչ է սա','инч э са']}};
+
+UNITS.forEach(unit=>unit.lessons.forEach(l=>l.words.forEach(w=>{
+const dm=DIALECT_MAP[w.hy];
+if(dm){if(dm.yerevan){w.hyYerevan=dm.yerevan[0];w.cyYerevan=dm.yerevan[1];}if(dm.karabakh){w.hyKarabakh=dm.karabakh[0];w.cyKarabakh=dm.karabakh[1];}}
+})));
+
+const ALL_LESSONS=[];
+UNITS.forEach((unit,uIdx)=>{unit.lessons.forEach(l=>{l.unitTitle=unit.title;l.unitIndex=uIdx;l.globalIndex=ALL_LESSONS.length;ALL_LESSONS.push(l);});});
+
+const ACHIEVEMENTS=[
+{id:'first_lesson',icon:'🎓',title:'Первый шаг',desc:'Пройди первый урок',check:()=>getLessonCount()>=1},
+{id:'words_10',icon:'📚',title:'Десяток',desc:'Выучи 10 слов',check:()=>getAllLearnedWords().length>=10},
+{id:'words_30',icon:'📖',title:'Тридцатка',desc:'Выучи 30 слов',check:()=>getAllLearnedWords().length>=30},
+{id:'combo_5',icon:'🔥',title:'В удар',desc:'5 ответов подряд',check:()=>getMaxCombo()>=5},
+{id:'streak_3',icon:'📅',title:'3 дня подряд',desc:'Стрик 3 дня',check:()=>(getDailyState().streak||0)>=3},
+{id:'bg_win',icon:'🎲',title:'Мастер нард',desc:'Победи в нарды',check:()=>getBgStats().wins>=1},
+{id:'match_1',icon:'🔗',title:'Найди пару',desc:'Пройди игру «Найди пару»',check:()=>getMatchWins()>=1},
+{id:'lessons_5',icon:'🏆',title:'Пять уроков',desc:'Пройди 5 уроков',check:()=>getLessonCount()>=5},
+{id:'writing_1',icon:'✍️',title:'Первый штрих',desc:'Обведи букву в прописях',check:()=>getWritingCount()>=1},
+{id:'culture_3',icon:'🏛️',title:'Культуролог',desc:'Открой 3 карточки культуры',check:()=>getCultureSeen()>=3}];
+
+const STORAGE_KEY='kyanks_v9_progress';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}catch{return{};}}
+function saveProgress(p){localStorage.setItem(STORAGE_KEY,JSON.stringify(p));}
+function getTodayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;}
+function getActiveDialect(){return loadProgress().dialect||'standard';}
+function lessonKey(id){return `lesson_${getActiveDialect()}_${id}`;}
+function getLessonCount(){const d=getActiveDialect();return Object.keys(loadProgress()).filter(k=>k.startsWith(`lesson_${d}_`)).length;}
+function getDailyKey(){return 'daily_'+getActiveDialect();}
+function getBgKey(){return 'bg_'+getActiveDialect();}
+function getBgStats(){const p=loadProgress();const k=getBgKey();if(!p[k])p[k]={wins:0,games:0};return p[k];}
+function saveBgStats(stats){const p=loadProgress();p[getBgKey()]=stats;saveProgress(p);}
+function getMatchWins(){return loadProgress()['match_wins_'+getActiveDialect()]||0;}
+function addMatchWin(){const p=loadProgress();const k='match_wins_'+getActiveDialect();p[k]=(p[k]||0)+1;saveProgress(p);}
+function getMaxCombo(){return loadProgress()['maxCombo_'+getActiveDialect()]||0;}
+function getAchievements(){return loadProgress()['achievements_'+getActiveDialect()]||{};}
+function getWritingMap(){return loadProgress()['writing_'+getActiveDialect()]||{};}
+function getWritingCount(){return Object.keys(getWritingMap()).length;}
+function getCultureSeen(){return loadProgress()['culture_seen_'+getActiveDialect()]||0;}
+function markCultureSeen(){const p=loadProgress();const k='culture_seen_'+getActiveDialect();p[k]=(p[k]||0)+1;saveProgress(p);}
+function migrateProgress(){const p=loadProgress();let changed=false;Object.keys(p).forEach(k=>{const m=k.match(/^lesson_(\d+)$/);if(m){const nk=`lesson_standard_${m[1]}`;if(!p[nk])p[nk]=p[k];delete p[k];changed=true;}});if(p.daily&&!p.daily_standard){p.daily_standard=p.daily;delete p.daily;changed=true;}if(p.bg&&!p.bg_standard){p.bg_standard=p.bg;delete p.bg;changed=true;}if(p.match_wins&&!p.match_wins_standard){p.match_wins_standard=p.match_wins;delete p.match_wins;changed=true;}if(p.maxCombo&&!p.maxCombo_standard){p.maxCombo_standard=p.maxCombo;delete p.maxCombo;changed=true;}if(p.achievements&&!p.achievements_standard){p.achievements_standard=p.achievements;delete p.achievements;changed=true;}if(changed)saveProgress(p);}
+migrateProgress();
+function getDailyState(){const p=loadProgress();const dk=getDailyKey();if(!p[dk])p[dk]={date:getTodayKey(),lessons:0,streak:0,lastActiveDate:null};const daily=p[dk];if(daily.date!==getTodayKey()){const y=new Date();y.setDate(y.getDate()-1);const yKey=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;if(daily.lastActiveDate!==yKey&&daily.lastActiveDate!==getTodayKey())daily.streak=0;daily.date=getTodayKey();daily.lessons=0;p[dk]=daily;saveProgress(p);}return daily;}
+function markLessonDone(id){const p=loadProgress();p[lessonKey(id)]=true;const dk=getDailyKey();if(!p[dk])p[dk]={date:getTodayKey(),lessons:0,streak:0,lastActiveDate:null};if(p[dk].date!==getTodayKey()){p[dk].date=getTodayKey();p[dk].lessons=0;}const today=getTodayKey();if(p[dk].lastActiveDate!==today){const y=new Date();y.setDate(y.getDate()-1);const yKey=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;if(p[dk].lastActiveDate===yKey)p[dk].streak+=1;else p[dk].streak=1;p[dk].lastActiveDate=today;}p[dk].lessons+=1;saveProgress(p);}
+function getXP(){return getLessonCount()*10+(getBgStats().wins||0)*5+getMatchWins()*5+getWritingCount()*2;}
+function getLevelInfo(){const xp=getXP();const perLevel=25;const level=Math.floor(xp/perLevel)+1;const inLevel=xp%perLevel;return{level,inLevel,perLevel,progressPct:(inLevel/perLevel)*100};}
+function isLessonDone(id){return !!loadProgress()[lessonKey(id)];}
+function getLessonStatus(idx){if(idx<0||idx>=ALL_LESSONS.length)return 'locked';if(isLessonDone(idx))return 'done';if(idx===0)return 'current';if(!isLessonDone(idx-1))return 'locked';return 'current';}
+function getAllLearnedWords(){const p=loadProgress();const res=[];const d=getActiveDialect();ALL_LESSONS.forEach(l=>{if(p[`lesson_${d}_${l.globalIndex}`])res.push(...l.words);});return res;}
+function getWordOfDay(){const words=getAllLearnedWords();if(!words.length)return null;const d=new Date();const seed=d.getFullYear()*1000+(d.getMonth()+1)*31+d.getDate();return words[seed%words.length];}
+
+let activeDialect='standard';
+function refreshDialect(){activeDialect=loadProgress().dialect||'standard';}
+function getHy(w){if(activeDialect==='yerevan'&&w.hyYerevan)return w.hyYerevan;if(activeDialect==='karabakh'&&w.hyKarabakh)return w.hyKarabakh;return w.hy;}
+function getCy(w){if(activeDialect==='yerevan'&&w.cyYerevan)return w.cyYerevan;if(activeDialect==='karabakh'&&w.cyKarabakh)return w.cyKarabakh;return w.cy;}
+
+let audioCtx=null;
+let audioUnlocked=false;
+function getAudioCtx(){
+  if(!audioCtx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    try{audioCtx=new AC({latencyHint:'interactive'});}catch{audioCtx=new AC();}
+  }
+  return audioCtx;
+}
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
+  const ctx=getAudioCtx();
+  if(!ctx)return;
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  if(!audioUnlocked){
+    try{
+      const buf=ctx.createBuffer(1,1,22050);
+      const src=ctx.createBufferSource();
+      src.buffer=buf;src.connect(ctx.destination);src.start(0);
+      audioUnlocked=true;
+    }catch{}
+  }
+}
+function playTone(freq,dur,type='sine',delay=0,vol=.05){
+  const ctx=getAudioCtx();if(!ctx)return;
+  const run=()=>{
+    if(ctx.state!=='running')return;
+    try{
+      const osc=ctx.createOscillator();
+      const g=ctx.createGain();
+      osc.type=type;osc.frequency.value=freq;
+      osc.connect(g);g.connect(ctx.destination);
+      const t=ctx.currentTime+Math.max(0,delay);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vol,t+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      osc.start(t);osc.stop(t+dur+0.02);
+    }catch{}
+  };
+  if(ctx.state==='running')run();
+  else ctx.resume().then(run).catch(()=>{});
+}
+function playClick(){playTone(700,.035,'square',0,.025);}
+function playCorrect(){playTone(660,.09,'sine',0,.06);playTone(880,.12,'sine',.08,.06);}
+function playWrong(){playTone(220,.16,'sawtooth',0,.06);playTone(160,.2,'sawtooth',.1,.05);}
+function playSuccess(){[523,659,784,1047].forEach((f,i)=>playTone(f,.16,'sine',i*.1,.06));}
+function playDice(){playTone(300,.05,'triangle',0,.045);playTone(420,.05,'triangle',.05,.045);}
+
+document.addEventListener('touchend',unlockAudio,{passive:true});
+document.addEventListener('click',e=>{
+  unlockAudio();
+  if(e.target.closest('button, .lesson-node, .option, .tile, .nav-btn, .bg-point, .bg-bar, .match-tile, .letter-tile, .alphabet-card, .avatar-option, .theme-option, .dialect-option, .culture-card'))playClick();
+},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});
+
+const state={screen:'tab',tab:'learn',returnTab:'learn',lessonId:null,questions:[],qIndex:0,selected:null,tiles:[],bankTiles:[],checked:false,correctCount:0,wrongStreak:0,combo:0,maxCombo:0,qMistake:false,awaitingRetry:false,wrongAnswers:0,match:null,matchResult:null,writingLetterIdx:null,bg:null,bgResult:null,bgSurrendered:false,spelling:null,grammarTopicIdx:0};
+const app=document.getElementById('app');
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function showAchievementToast(a){const toast=document.createElement('div');toast.className='achievement-toast';toast.innerHTML=`<div class="toast-icon">${a.icon}</div><div><div class="toast-title">${a.title}</div><div class="toast-desc">${a.desc}</div></div>`;document.body.appendChild(toast);setTimeout(()=>toast.classList.add('show'),20);setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>toast.remove(),400);},2800);}
+function checkAchievements(){const p=loadProgress();const ak='achievements_'+getActiveDialect();if(!p[ak])p[ak]={};let changed=false;ACHIEVEMENTS.forEach(a=>{if(!p[ak][a.id]&&a.check(p)){p[ak][a.id]=true;changed=true;showAchievementToast(a);}});if(changed)saveProgress(p);}
+
+function headerHTML(){const avatar=getCurrentAvatar();return `<div class="header"><div class="brand"><div class="brand-icon">Կ</div><div class="brand-name">Кянкс</div></div><div class="header-right"><div class="xp-badge">⭐ ${getXP()} XP</div><div class="avatar-chip" id="avatarChip">${avatar.emoji}</div></div></div>`;}
+const TABS=[{id:'learn',icon:'🏠',label:'Учить'},{id:'practice',icon:'🎯',label:'Тренировка'},{id:'dict',icon:'📖',label:'Словарь'},{id:'backgammon',icon:'🎲',label:'Нарды'},{id:'profile',icon:'👤',label:'Профиль'}];
+function navHTML(){return `<div class="nav">${TABS.map(t=>`<button class="nav-btn ${state.tab===t.id?'active':''}" data-tab="${t.id}"><div class="nav-icon">${t.icon}</div><div class="nav-label">${t.label}</div></button>`).join('')}</div>`;}
+
+function learnHTML(){
+const daily=getDailyState();const wotd=getWordOfDay();
+const goalDone=daily.lessons>=1;
+let html=`<div class="daily-card"><div class="daily-item"><span style="font-size:22px">🔥</span><div><div class="daily-val">${daily.streak} дн.</div><div class="daily-lbl">Стрик</div></div></div><div class="daily-item"><span style="font-size:22px">🎯</span><div><div class="daily-val" style="color:${goalDone?'var(--success)':'var(--accent)'}">${goalDone?'1/1':'0/1'}</div><div class="daily-lbl">Цель дня</div></div></div></div>`;
+if(wotd){html+=`<div class="wotd-card"><div class="wotd-label">✨ Слово дня</div><div class="wotd-content"><div class="wotd-emoji">${wotd.em}</div><div><div class="wotd-hy">${getHy(wotd)} <span class="wotd-cy">(${getCy(wotd)})</span></div><div class="wotd-ru">${wotd.ru}</div></div></div></div>`;}
+html+=`<div class="alphabet-card" id="openAlphabet"><div class="alphabet-card-icon">🔤</div><div class="alphabet-card-info"><div class="alphabet-card-title">Армянский алфавит</div><div class="alphabet-card-desc">38 букв с примерами</div></div><div class="alphabet-card-arrow">›</div></div>`;
+html+=`<div class="alphabet-card" id="openWriting"><div class="alphabet-card-icon">✍️</div><div class="alphabet-card-info"><div class="alphabet-card-title">Письмо</div><div class="alphabet-card-desc">Обведи буквы пальцем · ${getWritingCount()} освоено</div></div><div class="alphabet-card-arrow">›</div></div>`;
+html+=`<div class="alphabet-card" id="openSpelling"><div class="alphabet-card-icon">🔤</div><div class="alphabet-card-info"><div class="alphabet-card-title">Правописание</div><div class="alphabet-card-desc">Собери слово по-русски или по звучанию</div></div><div class="alphabet-card-arrow">›</div></div>`;
+html+=`<div class="alphabet-card" id="openGrammar"><div class="alphabet-card-icon">📐</div><div class="alphabet-card-info"><div class="alphabet-card-title">Грамматика</div><div class="alphabet-card-desc">Глаголы, падежи, артикли, знаки</div></div><div class="alphabet-card-arrow">›</div></div>`;
+html+=`<div class="alphabet-card" id="openCulture"><div class="alphabet-card-icon">🏛️</div><div class="alphabet-card-info"><div class="alphabet-card-title">Культура</div><div class="alphabet-card-desc">Диалоги, факты, традиции</div></div><div class="alphabet-card-arrow">›</div></div>`;
+UNITS.forEach((unit,uIdx)=>{
+const doneInUnit=unit.lessons.filter(l=>isLessonDone(l.globalIndex)).length;const totalInUnit=unit.lessons.length;
+html+=`<div class="unit-header"><div class="u-num">Раздел ${uIdx+1} · ${doneInUnit}/${totalInUnit}</div><div class="u-title">${unit.title}</div></div><div class="path">`;
+unit.lessons.forEach(l=>{
+const idx=l.globalIndex;const status=getLessonStatus(idx);const icon=status==='done'?'✓':status==='locked'?'🔒':'★';
+html+=`<div class="lesson-node ${status}" data-idx="${idx}"><div class="node-circle ${status}">${icon}</div><div class="node-title">${l.title}</div></div>`;
+const isLast=unit.lessons[unit.lessons.length-1]===l;if(!isLast)html+=`<div class="connector ${status==='done'?'done':''}"></div>`;
+});
+html+=`</div>`;});
+return html;}
+
+function practiceHTML(){const words=getAllLearnedWords();if(words.length<3){return `<div class="tab-page"><h2>Тренировка</h2><p class="muted">Пройди хотя бы один урок, чтобы открыть тренировку. Сейчас выучено слов: ${words.length}.</p></div>`;}return `<div class="tab-page"><h2>Тренировка</h2><div class="card"><div class="card-emoji">🎯</div><div class="card-title">Быстрая тренировка</div><div class="card-text">10 вопросов из выученных слов (${words.length} слов).</div><button class="btn-3d" id="startPractice">Начать</button></div><div class="card" style="margin-top:14px;"><div class="card-emoji">🔗</div><div class="card-title">Найди пару</div><div class="card-text">Соедини армянские слова с русскими переводами.</div><button class="btn-3d" id="startMatch">Играть</button></div></div>`;}
+function dictHTML(){const words=getAllLearnedWords();if(!words.length){return `<div class="tab-page"><h2>Словарь</h2><p class="muted">Здесь появятся слова из пройденных уроков.</p></div>`;}return `<div class="tab-page"><h2>Словарь (${words.length})</h2><div class="dict-list">${words.map(w=>`<div class="dict-item"><div class="dict-emoji">${w.em}</div><div class="dict-main"><div class="dict-hy">${getHy(w)}</div><div class="dict-cy">(${getCy(w)})</div></div><div class="dict-ru">${w.ru}</div></div>`).join('')}</div></div>`;}
+
+function profileHTML(){
+const p=loadProgress();const lessons=getLessonCount();const words=getAllLearnedWords().length;const daily=getDailyState();const bgs=getBgStats();const lvl=getLevelInfo();const ach=getAchievements();
+const currentAvatarId=p.avatar||'fox';const currentThemeId=p.theme||'light';const currentDialectId=p.dialect||'standard';
+let avatarHTML='<div class="avatar-picker">';AVATARS.forEach(a=>{const unlocked=a.unlock(p);const selected=currentAvatarId===a.id;avatarHTML+=`<div class="avatar-option ${unlocked?'':'locked'} ${selected?'selected':''}" data-avatar="${a.id}"><div class="avatar-emoji">${unlocked?a.emoji:'🔒'}</div><div class="avatar-name">${a.name}</div></div>`;});avatarHTML+='</div>';
+let themeHTML='<div class="theme-picker">';THEMES.forEach(t=>{const unlocked=t.unlock(p);const selected=currentThemeId===t.id;themeHTML+=`<div class="theme-option ${unlocked?'':'locked'} ${selected?'selected':''}" data-theme="${t.id}"><div class="theme-swatch" style="background:${t.swatchBg}; border-color:${unlocked?t.swatchAccent:'var(--border-soft)'};"><div class="theme-swatch-dot" style="background:${t.swatchAccent};"></div></div><div class="theme-name">${unlocked?t.name:'🔒'}</div>${!unlocked?`<div class="theme-unlock">${t.unlockDesc}</div>`:''}</div>`;});themeHTML+='</div>';
+let dialectHTML='<div class="dialect-picker">';DIALECTS.forEach(d=>{const selected=currentDialectId===d.id;dialectHTML+=`<div class="dialect-option ${selected?'selected':''}" data-dialect="${d.id}"><div class="dialect-icon">${d.icon}</div><div class="dialect-info"><div class="dialect-name">${d.name}</div><div class="dialect-desc">${d.desc}</div></div>${selected?'<div class="dialect-check">✓</div>':''}</div>`;});dialectHTML+='</div>';
+let achHTML='<div class="ach-grid">';ACHIEVEMENTS.forEach(a=>{const unlocked=ach[a.id];achHTML+=`<div class="ach-card ${unlocked?'unlocked':''}"><div class="ach-icon">${unlocked?a.icon:'🔒'}</div><div class="ach-title">${a.title}</div></div>`;});achHTML+='</div>';
+return `<div class="tab-page"><h2>Профиль</h2><div class="profile-grid"><div class="prof-card prof-card-wide"><div class="level-badge">Ур. ${lvl.level}</div><div class="level-bar"><div style="width:${lvl.progressPct}%"></div></div><div class="prof-lbl">${lvl.inLevel} / ${lvl.perLevel} XP</div></div><div class="prof-card"><div class="prof-val">${getXP()}</div><div class="prof-lbl">Всего XP</div></div><div class="prof-card"><div class="prof-val">${daily.streak}</div><div class="prof-lbl">Стрик (дн.)</div></div><div class="prof-card"><div class="prof-val">${lessons}</div><div class="prof-lbl">Уроков</div></div><div class="prof-card"><div class="prof-val">${words}</div><div class="prof-lbl">Слов</div></div><div class="prof-card"><div class="prof-val">${bgs.wins}</div><div class="prof-lbl">Побед в нардах</div></div><div class="prof-card"><div class="prof-val">${getMatchWins()}</div><div class="prof-lbl">Пар найдено</div></div></div><h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">🖼️ Аватар</h3>${avatarHTML}<h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">🎨 Тема</h3>${themeHTML}<h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">🗣️ Диалект</h3>${dialectHTML}<h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">🏆 Достижения</h3>${achHTML}<button class="btn-3d" id="resetProgress" style="background:var(--error);border-bottom-color:var(--error-dark);margin-top:10px;">Сбросить прогресс</button></div>`;}
+
+function renderAlphabet(){app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Алфавит</div></div><div class="question-area"><div class="question-prompt">38 букв · нажми на букву</div><div class="alphabet-grid">${ALPHABET.map((l,i)=>`<div class="letter-tile" data-letter="${i}"><div class="letter-glyph">${l.up}${l.low}</div><div class="letter-ru">${l.ru}</div></div>`).join('')}</div></div></div>`;document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='learn';renderApp();};document.querySelectorAll('.letter-tile').forEach(el=>{el.onclick=()=>showLetterModal(parseInt(el.dataset.letter,10));});}
+function showLetterModal(i){const l=ALPHABET[i];const overlay=document.createElement('div');overlay.className='letter-modal-overlay';overlay.innerHTML=`<div class="letter-modal"><div class="letter-big">${l.up}${l.low}</div><div class="letter-label">${l.ru}</div><div class="letter-translit">Латиницей: ${l.tr}</div><div class="letter-example"><div class="letter-example-label">Пример</div><div class="letter-example-text">${l.ex}</div></div></div>`;overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};document.body.appendChild(overlay);}
+
+const writingCanvasState={drawing:false,lastX:0,lastY:0,canvas:null,ctx:null};
+function renderWriting(){app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Письмо</div></div><div class="question-area"><div class="question-prompt">Выбери букву для практики</div><div class="alphabet-grid">${ALPHABET.map((l,i)=>`<div class="letter-tile" data-letter="${i}"><div class="letter-glyph">${l.up}${l.low}</div><div class="letter-ru">${l.ru}</div></div>`).join('')}</div></div></div>`;document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='learn';renderApp();};document.querySelectorAll('.letter-tile').forEach(el=>{el.onclick=()=>{state.writingLetterIdx=parseInt(el.dataset.letter,10);state.screen='writingPractice';renderApp();};});}
+function setupWritingCanvas(){const canvas=document.getElementById('writingCanvas');if(!canvas)return;const rect=canvas.getBoundingClientRect();const dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='#4A9EF5';writingCanvasState.canvas=canvas;writingCanvasState.ctx=ctx;const getPos=e=>{const r=canvas.getBoundingClientRect();const clientX=e.touches?e.touches[0].clientX:e.clientX;const clientY=e.touches?e.touches[0].clientY:e.clientY;return{x:clientX-r.left,y:clientY-r.top};};const start=e=>{e.preventDefault();writingCanvasState.drawing=true;const p=getPos(e);writingCanvasState.lastX=p.x;writingCanvasState.lastY=p.y;};const move=e=>{if(!writingCanvasState.drawing)return;e.preventDefault();const p=getPos(e);ctx.beginPath();ctx.moveTo(writingCanvasState.lastX,writingCanvasState.lastY);ctx.lineTo(p.x,p.y);ctx.stroke();writingCanvasState.lastX=p.x;writingCanvasState.lastY=p.y;};const end=e=>{if(e)e.preventDefault();writingCanvasState.drawing=false;};canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',move,{passive:false});canvas.addEventListener('touchend',end,{passive:false});canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);canvas.addEventListener('mouseup',end);canvas.addEventListener('mouseleave',end);}
+function renderWritingPractice(idx){const l=ALPHABET[idx];if(!l){state.screen='writing';renderApp();return;}app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">${l.up}${l.low}</div></div><div class="question-area"><div class="question-prompt">Обведи букву пальцем</div><div class="writing-stage"><div class="writing-ghost">${l.up}${l.low}</div><canvas id="writingCanvas"></canvas></div><div style="display:flex;gap:10px;width:100%;margin-top:8px;"><button class="btn-3d" id="clearCanvas" style="background:var(--bg-card);color:var(--text-primary);border:2px solid var(--border-strong);border-bottom-width:4px;">Очистить</button><button class="btn-3d" id="doneWriting">Готово</button></div></div></div>`;setTimeout(setupWritingCanvas,0);document.getElementById('closeBtn').onclick=()=>{state.screen='writing';renderApp();};document.getElementById('clearCanvas').onclick=()=>{const c=writingCanvasState.canvas;if(c&&writingCanvasState.ctx)writingCanvasState.ctx.clearRect(0,0,c.width,c.height);};document.getElementById('doneWriting').onclick=()=>{const p=loadProgress();const wk='writing_'+getActiveDialect();if(!p[wk])p[wk]={};p[wk][l.up]=(p[wk][l.up]||0)+1;saveProgress(p);checkAchievements();playSuccess();state.screen='writing';renderApp();};}
+
+function renderCulture(){app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Культура</div></div><div class="question-area"><div class="question-prompt">Армения: язык, люди, традиции</div><div class="culture-list">${CULTURE_ITEMS.map((item,i)=>`<div class="culture-card" data-idx="${i}"><div class="culture-icon">${item.icon}</div><div class="culture-info"><div class="culture-title">${item.title}</div><div class="culture-desc">${item.desc||(item.kind==='fact'?'Интересный факт':'Диалог')}</div></div><div class="culture-arrow">›</div></div>`).join('')}</div></div></div>`;document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='learn';renderApp();};document.querySelectorAll('.culture-card').forEach(el=>{el.onclick=()=>showCultureModal(CULTURE_ITEMS[parseInt(el.dataset.idx,10)]);});}
+function showCultureModal(item){markCultureSeen();checkAchievements();const overlay=document.createElement('div');overlay.className='letter-modal-overlay';let content='';if(item.kind==='dialog'){content=item.lines.map(l=>`<div class="dialog-line"><div class="dialog-speaker">${l.speaker}</div><div class="dialog-hy">${l.hy}</div><div class="dialog-cy">(${l.cy})</div><div class="dialog-ru">${l.ru}</div></div>`).join('');}else{content=`<div class="fact-text">${item.text}</div>`;}overlay.innerHTML=`<div class="letter-modal" style="max-width:400px;"><div style="font-size:48px;">${item.icon}</div><div class="letter-label" style="font-size:18px;">${item.title}</div><div style="text-align:left;max-height:60vh;overflow-y:auto;margin-top:8px;">${content}</div><button class="btn-3d" id="closeCultureModal" style="margin-top:12px;">Понятно</button></div>`;overlay.onclick=e=>{if(e.target===overlay)overlay.remove();};document.body.appendChild(overlay);document.getElementById('closeCultureModal').onclick=()=>overlay.remove();}
+
+function renderGrammar(){
+app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Грамматика</div></div><div class="question-area"><div class="question-prompt">Основы армянской грамматики</div><div class="culture-list">${GRAMMAR.map((g,i)=>`<div class="culture-card" data-grammar="${i}"><div class="culture-icon">${g.icon}</div><div class="culture-info"><div class="culture-title">${g.title}</div><div class="culture-desc">${g.desc}</div></div><div class="culture-arrow">›</div></div>`).join('')}</div></div></div>`;
+document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='learn';renderApp();};
+document.querySelectorAll('[data-grammar]').forEach(el=>{el.onclick=()=>{state.grammarTopicIdx=parseInt(el.dataset.grammar,10);state.screen='grammarTopic';renderApp();};});
+}
+function renderGrammarTopic(){
+const g=GRAMMAR[state.grammarTopicIdx];if(!g){state.screen='grammar';renderApp();return;}
+app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">${g.title}</div></div><div class="question-area"><div style="font-size:48px;text-align:center;">${g.icon}</div><div style="font-size:20px;font-weight:900;text-align:center;margin-bottom:4px;">${g.title}</div>${g.rules.map(r=>`<div class="grammar-rule"><div class="grammar-rule-h">${r.h}</div><div class="grammar-rule-t">${r.t}</div></div>`).join('')}</div></div>`;
+document.getElementById('closeBtn').onclick=()=>{state.screen='grammar';renderApp();};
+}
+
+function getSpellingWords(){
+const seen=new Set();const res=[];
+ALL_LESSONS.forEach(l=>l.words.forEach(w=>{
+if(w.hy.includes(' '))return;
+const chars=Array.from(w.hy);
+if(chars.length<2||chars.length>12)return;
+if(seen.has(w.hy))return;
+seen.add(w.hy);
+res.push(w);
+}));
+return res;
+}
+function buildSpellingQuestions(mode,count){
+const pool=shuffle(getSpellingWords()).slice(0,count);
+const allLetters=[...ALPHABET.flatMap(l=>[l.up,l.low]),'և'];
+return pool.map(w=>{
+const answer=w.hy;
+const chars=Array.from(answer);
+const distractors=shuffle(allLetters.filter(c=>!chars.includes(c))).slice(0,Math.max(2,Math.min(6,8-chars.length)));
+return {word:w,prompt:mode==='armenian'?w.ru:'('+w.cy+')',answer,chars,tiles:shuffle([...chars,...distractors]),mode};
+});
+}
+function startSpelling(mode){
+const qs=buildSpellingQuestions(mode,8);
+if(!qs.length)return;
+state.spelling={mode,questions:qs,qIndex:0,built:[],bank:[],checked:false,correct:0,wrong:0};
+state.screen='spellingGame';
+loadSpellingQuestion();
+renderApp();
+}
+function loadSpellingQuestion(){
+const sp=state.spelling;
+const q=sp.questions[sp.qIndex];
+sp.built=[];
+sp.bank=q.tiles.map((text,i)=>({text,id:i,used:false}));
+sp.checked=false;
+}
+function renderSpellingMenu(){
+app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Правописание</div></div><div class="question-area"><div class="question-prompt">Выбери режим</div><div class="culture-list"><div class="culture-card" id="spellArm"><div class="culture-icon">🇦🇲</div><div class="culture-info"><div class="culture-title">По-армянски</div><div class="culture-desc">Видишь русское слово — собери армянское</div></div><div class="culture-arrow">›</div></div><div class="culture-card" id="spellSound"><div class="culture-icon">🔊</div><div class="culture-info"><div class="culture-title">По звучанию</div><div class="culture-desc">Видишь «барев» — собери Բարև</div></div><div class="culture-arrow">›</div></div></div></div></div>`;
+document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='learn';renderApp();};
+document.getElementById('spellArm').onclick=()=>startSpelling('armenian');
+document.getElementById('spellSound').onclick=()=>startSpelling('sound');
+}
+function renderSpellingGame(){
+if(!state.spelling){state.screen='spelling';renderApp();return;}
+const sp=state.spelling;
+const q=sp.questions[sp.qIndex];
+if(!q){state.screen='spellingResult';renderApp();return;}
+const total=sp.questions.length;
+const pct=(sp.qIndex/total)*100;
+const trayHTML=sp.built.map((t,i)=>`<div class="tile" data-built-idx="${i}">${t.text}</div>`).join('');
+const bankHTML=sp.bank.map(t=>`<div class="tile ${t.used?'used':''}" data-bank-id="${t.id}">${t.text}</div>`).join('');
+app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="question-count">${sp.qIndex+1}/${total}</div></div><div class="question-area"><div class="question-prompt">${q.mode==='armenian'?'Собери армянское слово по-русски':'Собери армянское слово по звучанию'}</div><div class="prompt-card"><div class="prompt-emoji">${q.word.em}</div><div class="prompt-ru">${q.prompt}</div></div><div class="tile-tray" id="spellTray">${trayHTML}</div><div class="tile-bank" id="spellBank">${bankHTML}</div></div><div class="bottom-bar"><div class="feedback hidden" id="feedback">—</div><button class="btn-3d" id="mainBtn" ${sp.built.length===0?'disabled':''}>Проверить</button></div></div>`;
+document.getElementById('closeBtn').onclick=()=>{state.screen='spelling';renderApp();};
+const bank=document.getElementById('spellBank');
+const tray=document.getElementById('spellTray');
+const mainBtn=document.getElementById('mainBtn');
+bank.querySelectorAll('.tile:not(.used)').forEach(el=>{
+el.onclick=()=>{
+if(sp.checked)return;
+const id=parseInt(el.dataset.bankId,10);
+const bt=sp.bank.find(x=>x.id===id);
+if(bt&&!bt.used){bt.used=true;sp.built.push(bt);renderSpellingGame();}
+};
+});
+tray.querySelectorAll('.tile').forEach(el=>{
+el.onclick=()=>{
+if(sp.checked)return;
+const idx=parseInt(el.dataset.builtIdx,10);
+const bt=sp.built[idx];
+if(bt){bt.used=false;sp.built.splice(idx,1);renderSpellingGame();}
+};
+});
+mainBtn.onclick=()=>{
+if(!sp.checked){checkSpellingAnswer();}else{nextSpellingQuestion();}
+};
+}
+function checkSpellingAnswer(){
+const sp=state.spelling;
+const q=sp.questions[sp.qIndex];
+const built=sp.built.map(t=>t.text).join('');
+const correct=built===q.answer;
+sp.checked=true;
+const fb=document.getElementById('feedback');
+const btn=document.getElementById('mainBtn');
+fb.classList.remove('hidden','correct','wrong');
+if(correct){
+sp.correct++;
+fb.textContent='✅ Правильно!';
+fb.classList.add('correct');
+playCorrect();
+}else{
+sp.wrong++;
+fb.textContent='❌ Правильно: '+q.answer;
+fb.classList.add('wrong');
+btn.classList.add('wrong-style');
+playWrong();
+}
+btn.textContent='Продолжить';
+btn.disabled=false;
+document.querySelectorAll('#spellBank .tile, #spellTray .tile').forEach(el=>{el.style.pointerEvents='none';});
+}
+function nextSpellingQuestion(){
+const sp=state.spelling;
+sp.qIndex++;
+if(sp.qIndex>=sp.questions.length){
+state.screen='spellingResult';
+renderApp();
+}else{
+loadSpellingQuestion();
+renderSpellingGame();
+}
+}
+function renderSpellingResult(){
+if(!state.spelling){state.screen='spelling';renderApp();return;}
+const sp=state.spelling;
+const total=sp.questions.length;
+app.innerHTML=`<div class="result-screen"><div class="result-emoji">✍️</div><div class="result-title">Правописание!</div><div class="result-sub">${sp.mode==='armenian'?'По-армянски':'По звучанию'}</div><div class="result-stats"><div class="result-stat"><div class="val">${total}</div><div class="lbl">Слов</div></div><div class="result-stat"><div class="val">${sp.correct}</div><div class="lbl">Верно</div></div><div class="result-stat"><div class="val">${sp.wrong}</div><div class="lbl">Ошибок</div></div></div><button class="btn-3d" id="againSpell" style="max-width:340px;">Ещё раз</button><button class="btn-3d" id="backSpell" style="max-width:340px;margin-top:8px;background:var(--bg-card);color:var(--text-primary);border:2px solid var(--border-strong);border-bottom-width:4px;">Назад</button></div>`;
+document.getElementById('againSpell').onclick=()=>startSpelling(sp.mode);
+document.getElementById('backSpell').onclick=()=>{state.screen='spelling';renderApp();};
+}
+
+function buildQuestions(lesson){
+const stage=lesson.globalIndex;const words=lesson.words;const qs=[];const optCount=Math.min(words.length,stage===0?2:stage<3?3:4);
+words.forEach(w=>{
+const wrongs1=shuffle(words.filter(x=>x!==w)).slice(0,optCount-1);
+qs.push({kind:'choice',dir:'ru-to-hy',word:w,answer:getHy(w),options:shuffle([w,...wrongs1])});
+const wrongs2=shuffle(words.filter(x=>x!==w)).slice(0,optCount-1);
+qs.push({kind:'choice',dir:'hy-to-ru',word:w,answer:w.ru,options:shuffle([w,...wrongs2])});
+});
+if(stage>=2){const tileWords=shuffle(words.filter(w=>getHy(w).split(' ').length<=3)).slice(0,2);tileWords.forEach(w=>{const parts=getHy(w).split(' ');const others=words.filter(x=>x!==w).flatMap(x=>getHy(x).split(' ')).filter(t=>!parts.includes(t));const need=Math.max(1,4-parts.length);let bank=shuffle([...parts,...shuffle(others).slice(0,need)]);if(bank.length<4){const extra=shuffle(words.flatMap(x=>getHy(x).split(' ')).filter(t=>!bank.includes(t)));bank=bank.concat(extra.slice(0,4-bank.length));}qs.push({kind:'tiles',word:w,answerParts:parts,bank});});}
+return shuffle(qs);}
+function buildPracticeQuestions(){const words=getAllLearnedWords();if(words.length<3)return [];const pool=shuffle(words).slice(0,Math.min(10,words.length));const qs=[];pool.forEach(w=>{const ruToHy=Math.random()<.5;const optCount=Math.min(4,Math.max(2,words.length));const wrongs=shuffle(words.filter(x=>x!==w)).slice(0,optCount-1);if(ruToHy)qs.push({kind:'choice',dir:'ru-to-hy',word:w,answer:getHy(w),options:shuffle([w,...wrongs])});else qs.push({kind:'choice',dir:'hy-to-ru',word:w,answer:w.ru,options:shuffle([w,...wrongs])});});return shuffle(qs);}
+
+function startLesson(idx){const lesson=ALL_LESSONS[idx];if(!lesson)return;refreshDialect();state.returnTab=state.tab||'learn';state.screen='lesson';state.lessonId=idx;state.questions=buildQuestions(lesson);state.qIndex=0;state.selected=null;state.tiles=[];state.bankTiles=[];state.checked=false;state.correctCount=0;state.wrongAnswers=0;state.wrongStreak=0;state.combo=0;state.maxCombo=0;state.qMistake=false;state.awaitingRetry=false;renderApp();}
+function startPractice(){refreshDialect();const qs=buildPracticeQuestions();if(!qs.length)return;state.returnTab='practice';state.screen='lesson';state.lessonId='__practice__';state.questions=qs;state.qIndex=0;state.selected=null;state.tiles=[];state.bankTiles=[];state.checked=false;state.correctCount=0;state.wrongAnswers=0;state.wrongStreak=0;state.combo=0;state.maxCombo=0;state.qMistake=false;state.awaitingRetry=false;renderApp();}
+function renderLesson(){
+const q=state.questions[state.qIndex];if(!q)return;const total=state.questions.length;const pct=(state.qIndex/total)*100;
+let promptLabel='',promptHTML='',answerHTML='';
+if(q.kind==='choice'&&q.dir==='ru-to-hy'){
+promptLabel='Выбери перевод на армянский';promptHTML=`<div class="prompt-card"><div class="prompt-emoji">${q.word.em}</div><div class="prompt-ru">${q.word.ru}</div></div>`;
+answerHTML=`<div class="options" id="options">${q.options.map(opt=>{const hy=getHy(opt);const cy=getCy(opt);return `<button class="option" data-val="${hy.replace(/"/g,'&quot;')}">${hy}<small>(${cy})</small></button>`;}).join('')}</div>`;
+}else if(q.kind==='choice'&&q.dir==='hy-to-ru'){
+promptLabel='Что это значит?';promptHTML=`<div class="prompt-card"><div class="prompt-emoji">${q.word.em}</div><div class="prompt-hy">${getHy(q.word)}</div><div class="prompt-translit">(${getCy(q.word)})</div></div>`;
+answerHTML=`<div class="options" id="options">${q.options.map(opt=>`<button class="option" data-val="${opt.ru.replace(/"/g,'&quot;')}">${opt.ru}</button>`).join('')}</div>`;
+}else if(q.kind==='tiles'){
+promptLabel='Собери перевод из плиток';promptHTML=`<div class="prompt-card"><div class="prompt-emoji">${q.word.em}</div><div class="prompt-ru">${q.word.ru}</div></div>`;
+state.tiles=[];state.bankTiles=q.bank.map((text,i)=>({text,id:i,used:false}));
+answerHTML=`<div class="tile-tray" id="tileTray"></div><div class="tile-bank" id="tileBank"></div>`;
+}
+app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="question-count">${state.qIndex+1}/${total}</div>${state.combo>=2?`<div class="combo-badge">🔥 x${state.combo}</div>`:''}</div><div class="question-area"><div class="question-prompt">${promptLabel}</div>${promptHTML}${answerHTML}</div><div class="bottom-bar"><div class="feedback hidden" id="feedback">—</div><button class="btn-3d" id="mainBtn" disabled>Проверить</button></div></div>`;
+document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab=state.returnTab||'learn';renderApp();};
+document.querySelectorAll('.option').forEach(btn=>{btn.onclick=()=>{if(state.checked)return;state.selected=btn.dataset.val;document.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');document.getElementById('mainBtn').disabled=false;};});
+if(q.kind==='tiles')renderTiles(q);
+document.getElementById('mainBtn').onclick=onMainBtn;
+}
+function renderTiles(q){
+const tray=document.getElementById('tileTray');const bank=document.getElementById('tileBank');if(!tray||!bank)return;
+tray.innerHTML=state.tiles.map((t,i)=>`<div class="tile" data-tray-idx="${i}">${t.text}</div>`).join('');
+bank.innerHTML=state.bankTiles.map(t=>`<div class="tile ${t.used?'used':''}" data-bank-id="${t.id}">${t.text}</div>`).join('');
+const locked=state.checked||state.awaitingRetry;
+bank.querySelectorAll('.tile:not(.used)').forEach(el=>{el.onclick=()=>{if(locked)return;const id=parseInt(el.dataset.bankId,10);const bt=state.bankTiles.find(x=>x.id===id);if(bt&&!bt.used){bt.used=true;state.tiles.push(bt);renderTiles(q);document.getElementById('mainBtn').disabled=state.tiles.length===0;}};});
+tray.querySelectorAll('.tile').forEach(el=>{el.onclick=()=>{if(locked)return;const idx=parseInt(el.dataset.trayIdx,10);const bt=state.tiles[idx];if(bt){bt.used=false;state.tiles.splice(idx,1);renderTiles(q);document.getElementById('mainBtn').disabled=state.tiles.length===0;}};});
+}
+function onMainBtn(){if(!state.checked&&!state.awaitingRetry)checkAnswer();else if(state.awaitingRetry)retryTiles();else nextQuestion();}
+function retryTiles(){const q=state.questions[state.qIndex];state.tiles=[];state.bankTiles.forEach(t=>t.used=false);state.awaitingRetry=false;state.checked=false;state.selected=null;renderTiles(q);const fb=document.getElementById('feedback');fb.classList.add('hidden');fb.classList.remove('wrong','correct');const btn=document.getElementById('mainBtn');btn.textContent='Проверить';btn.classList.remove('wrong-style');btn.disabled=true;}
+function checkAnswer(){
+const q=state.questions[state.qIndex];let isCorrect=false;let correctText='';
+if(q.kind==='choice'){correctText=q.answer;isCorrect=state.selected===q.answer;}
+else if(q.kind==='tiles'){const built=state.tiles.map(t=>t.text).join(' ');const target=q.answerParts.join(' ');isCorrect=built===target;correctText=target;}
+const fb=document.getElementById('feedback');const btn=document.getElementById('mainBtn');fb.classList.remove('hidden','correct','wrong');
+if(!isCorrect){state.qMistake=true;state.wrongAnswers++;state.wrongStreak++;state.combo=0;playWrong();
+if(q.kind==='choice'){state.checked=true;document.querySelectorAll('.option').forEach(b=>{b.classList.remove('selected');b.disabled=true;if(b.dataset.val===q.answer)b.classList.add('correct');else if(b.dataset.val===state.selected)b.classList.add('wrong');});}
+fb.textContent=`❌ Правильно: ${correctText} (${getCy(q.word)})`;fb.classList.add('wrong');
+if(q.kind==='tiles'){state.awaitingRetry=true;renderTiles(q);btn.textContent='Попробовать ещё раз';btn.classList.add('wrong-style');btn.disabled=false;return;}
+btn.textContent='Продолжить';btn.classList.add('wrong-style');btn.disabled=false;return;}
+if(!state.qMistake){state.correctCount++;state.combo++;if(state.combo>state.maxCombo)state.maxCombo=state.combo;}
+state.checked=true;state.wrongStreak=0;playCorrect();
+if(q.kind==='choice'){document.querySelectorAll('.option').forEach(b=>{b.classList.remove('selected');b.disabled=true;if(b.dataset.val===q.answer)b.classList.add('correct');});}
+fb.textContent='✅ Правильно!';fb.classList.add('correct');btn.textContent='Продолжить';btn.classList.remove('wrong-style');btn.disabled=false;
+}
+function nextQuestion(){
+state.qIndex++;state.selected=null;state.checked=false;state.qMistake=false;state.awaitingRetry=false;state.tiles=[];state.bankTiles=[];
+if(state.qIndex>=state.questions.length){
+if(state.lessonId!=='__practice__'){markLessonDone(state.lessonId);const p=loadProgress();const ck='maxCombo_'+getActiveDialect();if(state.maxCombo>(p[ck]||0)){p[ck]=state.maxCombo;saveProgress(p);}checkAchievements();}
+playSuccess();state.screen='result';renderApp();
+}else renderApp();
+}
+function renderResult(){
+const isPractice=state.lessonId==='__practice__';const lesson=isPractice?{title:'Тренировка'}:ALL_LESSONS[state.lessonId];
+const total=state.questions.length;const correctFirst=state.correctCount;const wrong=state.wrongAnswers;const xp=isPractice?0:10;
+let recapHTML='';
+if(!isPractice&&lesson.words){recapHTML=`<div class="recap-card"><div class="recap-title">Слова из урока</div>${lesson.words.map(w=>`<div class="recap-item"><div class="recap-emoji">${w.em}</div><div class="recap-main"><div class="recap-hy">${getHy(w)}</div><div class="recap-cy">(${getCy(w)})</div></div><div class="recap-ru">${w.ru}</div></div>`).join('')}</div>`;}
+app.innerHTML=`<div class="result-screen"><div class="result-emoji">🎉</div><div class="result-title">${isPractice?'Отличная тренировка!':'Урок пройден!'}</div><div class="result-sub">${lesson.title}</div><div class="result-stats"><div class="result-stat"><div class="val">${total}</div><div class="lbl">Вопросов</div></div><div class="result-stat"><div class="val">${correctFirst}</div><div class="lbl">С 1 раза</div></div><div class="result-stat"><div class="val">${wrong}</div><div class="lbl">Ошибок</div></div><div class="result-stat"><div class="val">+${xp}</div><div class="lbl">XP</div></div></div>${recapHTML}<button class="btn-3d" id="homeBtn" style="max-width:340px;margin-top:10px;">На главную</button></div>`;
+document.getElementById('homeBtn').onclick=()=>{state.screen='tab';state.tab=state.returnTab||'learn';renderApp();};
+}
+
+function startMatch(){
+  refreshDialect();
+  const words=shuffle(getAllLearnedWords());
+  if(words.length<3)return;
+  const pairs=words.slice(0,Math.min(4,words.length));
+  state.match={
+    pairs,
+    hy:shuffle(pairs),
+    ru:shuffle(pairs),
+    selHy:null,
+    selRu:null,
+    matched:new Set(),
+    mistakes:0,
+    locked:false
+  };
+  state.returnTab='practice';
+  state.screen='match';
+  renderApp();
+}
+function renderMatch(){
+  if(!state.match){state.screen='tab';state.tab='practice';renderApp();return;}
+  const m=state.match;
+  const hyHTML=m.hy.map((w,i)=>{
+    const done=m.matched.has(w.hy);
+    const sel=m.selHy===w.hy;
+    return `<div class="match-tile hy ${done?'matched':''} ${sel?'selected':''}" data-hy="${i}">${getHy(w)}<small>(${getCy(w)})</small></div>`;
+  }).join('');
+  const ruHTML=m.ru.map((w,i)=>{
+    const done=m.matched.has(w.hy);
+    const sel=m.selRu===w.hy;
+    return `<div class="match-tile ${done?'matched':''} ${sel?'selected':''}" data-ru="${i}">${w.ru}</div>`;
+  }).join('');
+  app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:${(m.matched.size/m.pairs.length)*100}%"></div></div><div class="question-count">${m.matched.size}/${m.pairs.length}</div></div><div class="question-area"><div class="question-prompt">Найди пары: армянский ↔ русский</div><div class="match-grid"><div style="display:flex;flex-direction:column;gap:8px;">${hyHTML}</div><div style="display:flex;flex-direction:column;gap:8px;">${ruHTML}</div></div></div></div>`;
+  document.getElementById('closeBtn').onclick=()=>{state.screen='tab';state.tab='practice';renderApp();};
+  const checkPair=()=>{
+    if(m.locked||!m.selHy||!m.selRu)return;
+    const hyWords=m.hy.map(w=>w.hy);
+    const ruWords=m.ru.map(w=>w.hy);
+    const hyWord=m.hy.find(w=>w.hy===m.selHy);
+    const ruWord=m.ru.find(w=>w.hy===m.selRu);
+    if(hyWord&&ruWord&&hyWord.hy===ruWord.hy){
+      m.matched.add(hyWord.hy);
+      m.selHy=null;m.selRu=null;
+      playCorrect();
+      if(m.matched.size>=m.pairs.length){
+        addMatchWin();checkAchievements();playSuccess();
+        state.matchResult={pairs:m.pairs.length,mistakes:m.mistakes};
+        state.screen='matchResult';renderApp();return;
+      }
+      renderMatch();
+    }else{
+      m.mistakes++;m.locked=true;playWrong();
+      const sh=document.querySelector(`.match-tile[data-hy="${m.hy.findIndex(w=>w.hy===m.selHy)}"]`);
+      const sr=document.querySelector(`.match-tile[data-ru="${m.ru.findIndex(w=>w.hy===m.selRu)}"]`);
+      if(sh)sh.classList.add('wrong');if(sr)sr.classList.add('wrong');
+      setTimeout(()=>{m.selHy=null;m.selRu=null;m.locked=false;renderMatch();},400);
+    }
+  };
+  document.querySelectorAll('.match-tile[data-hy]').forEach(el=>{
+    el.onclick=()=>{
+      if(m.locked)return;
+      const w=m.hy[parseInt(el.dataset.hy,10)];
+      if(!w||m.matched.has(w.hy))return;
+      m.selHy=w.hy;renderMatch();checkPair();
+    };
+  });
+  document.querySelectorAll('.match-tile[data-ru]').forEach(el=>{
+    el.onclick=()=>{
+      if(m.locked)return;
+      const w=m.ru[parseInt(el.dataset.ru,10)];
+      if(!w||m.matched.has(w.hy))return;
+      m.selRu=w.hy;renderMatch();checkPair();
+    };
+  });
+}
+function renderMatchResult(){
+  const r=state.matchResult||{pairs:4,mistakes:0};
+  app.innerHTML=`<div class="result-screen"><div class="result-emoji">🔗</div><div class="result-title">Все пары найдены!</div><div class="result-sub">Тренировка памяти</div><div class="result-stats"><div class="result-stat"><div class="val">${r.pairs}</div><div class="lbl">Пар</div></div><div class="result-stat"><div class="val">${r.mistakes}</div><div class="lbl">Ошибок</div></div><div class="result-stat"><div class="val">+5</div><div class="lbl">XP</div></div></div><button class="btn-3d" id="againMatch" style="max-width:340px;">Ещё раз</button><button class="btn-3d" id="backMatch" style="max-width:340px;margin-top:8px;background:var(--bg-card);color:var(--text-primary);border:2px solid var(--border-strong);border-bottom-width:4px;">К тренировке</button></div>`;
+  document.getElementById('againMatch').onclick=startMatch;
+  document.getElementById('backMatch').onclick=()=>{state.screen='tab';state.tab='practice';renderApp();};
+}
+
+function initBg(){
+  const pts=Array.from({length:24},()=>({W:0,B:0}));
+  pts[0]={W:2,B:0};pts[11]={W:5,B:0};pts[16]={W:3,B:0};pts[18]={W:5,B:0};
+  pts[23]={W:0,B:2};pts[12]={W:0,B:5};pts[7]={W:0,B:3};pts[5]={W:0,B:5};
+  return {points:pts,bar:{W:0,B:0},off:{W:0,B:0},turn:'W',dice:[],used:[false,false],rolled:false,selected:null,dests:[],over:false,message:'Твой ход! Брось кубики.'};
+}
+function bgAllHome(st,bg,color){
+  if(bg.bar[color]>0)return false;
+  if(color==='W'){for(let i=0;i<18;i++)if(bg.points[i].W>0)return false;}
+  else{for(let i=6;i<24;i++)if(bg.points[i].B>0)return false;}
+  return true;
+}
+function bgGetMoves(bg,color){
+  const moves=[];
+  for(let di=0;di<bg.dice.length;di++){
+    if(bg.used[di])continue;
+    const d=bg.dice[di];
+    if(bg.bar[color]>0){
+      const target=color==='W'?d-1:24-d;
+      if(target>=0&&target<24){
+        const p=bg.points[target];
+        if((color==='W'&&p.B<=1)||(color==='B'&&p.W<=1))moves.push({from:'bar',to:target,dieIdx:di});
+      }
+      continue;
+    }
+    for(let i=0;i<24;i++){
+      const cnt=bg.points[i][color];
+      if(cnt<=0)continue;
+      const dir=color==='W'?1:-1;
+      const target=i+dir*d;
+      if(target>=0&&target<24){
+        const p=bg.points[target];
+        if((color==='W'&&p.B<=1)||(color==='B'&&p.W<=1))moves.push({from:i,to:target,dieIdx:di});
+      }else if(bgAllHome(st,bg,color)){
+        if((color==='W'&&i+d>=24)||(color==='B'&&i-d<0))moves.push({from:i,to:'off',dieIdx:di});
+      }
+    }
+  }
+  return moves;
+}
+function bgApplyMove(bg,mv,color){
+  if(mv.from==='bar')bg.bar[color]--;
+  else bg.points[mv.from][color]--;
+  if(mv.to==='off'){bg.off[color]++;}
+  else{
+    const p=bg.points[mv.to];
+    const opp=color==='W'?'B':'W';
+    if(p[opp]===1){p[opp]=0;bg.bar[opp]++;}
+    p[color]++;
+  }
+  bg.used[mv.dieIdx]=true;
+}
+function bgCheckWin(bg){
+  if(bg.off.W>=15)return 'W';
+  if(bg.off.B>=15)return 'B';
+  return null;
+}
+function bgFinishTurnIfNeeded(){
+  const bg=state.bg;if(!bg||bg.over)return;
+  const moves=bgGetMoves(bg,bg.turn);
+  const anyUnused=bg.used.some(u=>!u);
+  if(moves.length===0||!anyUnused){
+    if(bg.turn==='W'){
+      bg.turn='B';bg.rolled=false;bg.dice=[];bg.used=[false,false];bg.selected=null;bg.dests=[];
+      bg.message='Ход чёрных...';
+      renderBackgammon();
+      setTimeout(bgAiTurn,450);
+    }else{
+      bg.turn='W';bg.rolled=false;bg.dice=[];bg.used=[false,false];bg.selected=null;bg.dests=[];
+      bg.message='Твой ход! Брось кубики.';
+      renderBackgammon();
+    }
+  }
+}
+function bgAiTurn(){
+  const bg=state.bg;if(!bg||bg.over||bg.turn!=='B')return;
+  if(!bg.rolled){
+    const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
+    bg.dice=d1===d2?[d1,d1,d1,d1]:[d1,d2];
+    bg.used=bg.dice.map(()=>false);
+    bg.rolled=true;
+    playDice();
+  }
+  const moves=bgGetMoves(bg,'B');
+  if(moves.length===0){
+    bgFinishTurnIfNeeded();
+    renderBackgammon();
+    return;
+  }
+  const mv=moves[Math.floor(Math.random()*moves.length)];
+  bgApplyMove(bg,mv,'B');
+  const win=bgCheckWin(bg);
+  if(win){
+    bg.over=true;
+    const stats=getBgStats();stats.games++;if(win==='W')stats.wins++;
+    saveBgStats(stats);checkAchievements();
+    state.bgResult={winner:win};
+    if(win==='W')playSuccess();else playWrong();
+    state.screen='bgResult';renderApp();return;
+  }
+  renderBackgammon();
+  setTimeout(bgAiTurn,350);
+}
+function renderBackgammon(){
+  if(!state.bg)state.bg=initBg();
+  const bg=state.bg;
+  const renderPoint=(idx,isTop)=>{
+    const p=bg.points[idx];
+    const wCount=p.W,bCount=p.B;
+    const color=wCount>0?'W':(bCount>0?'B':null);
+    const count=wCount>0?wCount:bCount;
+    let checkers='';
+    if(count>0){
+      const show=Math.min(count,5);
+      for(let i=0;i<show;i++)checkers+=`<div class="checker ${color}"></div>`;
+      if(count>5)checkers+=`<div class="checker-more">+${count-5}</div>`;
+    }
+    const sel=bg.selected&&bg.selected.type==='point'&&bg.selected.idx===idx;
+    const dest=bg.dests.some(d=>d.to===idx);
+    return `<div class="bg-point ${isTop?'top':'bottom'} ${sel?'sel':''} ${dest?'dest':''}" data-point="${idx}"><div class="bg-checkers">${checkers}</div><div class="bg-num">${idx+1}</div></div>`;
+  };
+  const topLeft=[0,1,2,3,4,5].map(i=>renderPoint(i,true)).join('');
+  const topRight=[6,7,8,9,10,11].map(i=>renderPoint(i,true)).join('');
+  const botLeft=[12,13,14,15,16,17].map(i=>renderPoint(i,false)).join('');
+  const botRight=[18,19,20,21,22,23].map(i=>renderPoint(i,false)).join('');
+  const barSel=bg.selected&&bg.selected.type==='bar'&&bg.bar.W>0;
+  const barTop=bg.bar.W>0?`<div class="checker W"></div>`+(bg.bar.W>1?`<div class="checker-more">${bg.bar.W}</div>`:''):'';
+  const barBot=bg.bar.B>0?`<div class="checker B"></div>`+(bg.bar.B>1?`<div class="checker-more">${bg.bar.B}</div>`:''):'';
+  const diceHTML=bg.dice.length?bg.dice.map((d,i)=>`<div class="die ${bg.used[i]?'empty':''}">${d}</div>`).join(''):`<div class="die empty">?</div><div class="die empty">?</div>`;
+  app.innerHTML=`<div class="lesson-screen"><div class="lesson-top"><button class="close-btn" id="closeBtn">✕</button><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div><div class="question-count">Нарды</div></div><div class="question-area"><div class="bg-wrap"><div class="bg-topinfo"><div>Ты: ${bg.off.W}/15</div><div class="bg-turn">${bg.turn==='W'?'Твой ход':'Ход соперника'}</div><div>Соперник: ${bg.off.B}/15</div></div><div class="bg-board"><div class="bg-row"><div class="bg-half">${topLeft}</div><div class="bg-bar ${barSel?'sel':''}" id="bgBarTop">${barTop}</div><div class="bg-half">${topRight}</div></div><div class="bg-row"><div class="bg-half">${botLeft}</div><div class="bg-bar bottom" id="bgBarBot">${barBot}</div><div class="bg-half">${botRight}</div></div></div><div class="bg-status">${bg.message}</div><div class="bg-dice-row"><div class="bg-dice">${diceHTML}</div><button class="btn-3d bg-roll-btn" id="bgRollBtn" ${bg.turn!=='W'||bg.over?'disabled':''}>${bg.rolled?'Бросок':'Бросить'}</button></div></div></div></div>`;
+  document.getElementById('closeBtn').onclick=()=>{state.bg=null;state.screen='tab';state.tab='backgammon';renderApp();};
+  const rollBtn=document.getElementById('bgRollBtn');
+  if(rollBtn)rollBtn.onclick=()=>{
+    if(bg.turn!=='W'||bg.rolled||bg.over)return;
+    const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
+    bg.dice=d1===d2?[d1,d1,d1,d1]:[d1,d2];
+    bg.used=bg.dice.map(()=>false);
+    bg.rolled=true;playDice();
+    const moves=bgGetMoves(bg,'W');
+    if(moves.length===0){bg.message='Нет ходов';renderBackgammon();setTimeout(bgFinishTurnIfNeeded,600);return;}
+    bg.message='Выбери шашку и точку';
+    renderBackgammon();
+  };
+  document.querySelectorAll('.bg-point').forEach(el=>{
+    el.onclick=()=>{
+      if(bg.turn!=='W'||!bg.rolled||bg.over)return;
+      const idx=parseInt(el.dataset.point,10);
+      const dest=bg.dests.find(d=>d.to===idx);
+      if(dest&&bg.selected){
+        bgApplyMove(bg,dest,'W');
+        bg.selected=null;bg.dests=[];
+        const win=bgCheckWin(bg);
+        if(win){
+          bg.over=true;
+          const stats=getBgStats();stats.games++;if(win==='W')stats.wins++;
+          saveBgStats(stats);checkAchievements();
+          state.bgResult={winner:win};playSuccess();
+          state.screen='bgResult';renderApp();return;
+        }
+        const moves=bgGetMoves(bg,'W');
+        if(!moves.length){setTimeout(bgFinishTurnIfNeeded,300);}
+        renderBackgammon();return;
+      }
+      if(bg.points[idx].W>0){
+        if(bg.bar.W>0){bg.message='Сначала сними шашку с бара';renderBackgammon();return;}
+        bg.selected={type:'point',idx};
+        bg.dests=bgGetMoves(bg,'W').filter(m=>m.from===idx);
+        renderBackgammon();
+      }
+    };
+  });
+  const bt=document.getElementById('bgBarTop');
+  if(bt)bt.onclick=()=>{
+    if(bg.turn!=='W'||!bg.rolled||bg.bar.W<=0)return;
+    bg.selected={type:'bar'};bg.dests=bgGetMoves(bg,'W').filter(m=>m.from==='bar');renderBackgammon();
+  };
+  const bb=document.getElementById('bgBarBot');
+  if(bb)bb.onclick=()=>{
+    if(bg.turn!=='W'||!bg.rolled||bg.bar.W<=0)return;
+    bg.selected={type:'bar'};bg.dests=bgGetMoves(bg,'W').filter(m=>m.from==='bar');renderBackgammon();
+  };
+}
+function renderBgResult(){
+  const r=state.bgResult||{winner:'W'};
+  app.innerHTML=`<div class="result-screen"><div class="result-emoji">${r.winner==='W'?'🏆':'🎲'}</div><div class="result-title">${r.winner==='W'?'Победа!':'Соперник победил'}</div><div class="result-sub">${r.winner==='W'?'+5 XP за партию в нарды':'Попробуй ещё раз'}</div><button class="btn-3d" id="againBg" style="max-width:340px;">Новая игра</button><button class="btn-3d" id="backBg" style="max-width:340px;margin-top:8px;background:var(--bg-card);color:var(--text-primary);border:2px solid var(--border-strong);border-bottom-width:4px;">Назад</button></div>`;
+  document.getElementById('againBg').onclick=()=>{state.bg=initBg();state.screen='backgammon';renderApp();};
+  document.getElementById('backBg').onclick=()=>{state.bg=null;state.screen='tab';state.tab='backgammon';renderApp();};
+}
+function backgammonTabHTML(){
+  const stats=getBgStats();
+  return `<div class="tab-page"><h2>Нарды</h2><div class="card"><div class="card-emoji">🎲</div><div class="card-title">Армянские нарды</div><div class="card-text">Сыграй партию против соперника. Победы: ${stats.wins} из ${stats.games}.</div><button class="btn-3d" id="startBg">Начать игру</button></div></div>`;
+}
+
+function bindTabEvents(tab){
+document.querySelectorAll('.nav-btn').forEach(btn=>{btn.onclick=()=>{state.tab=btn.dataset.tab;state.screen='tab';renderApp();};});
+const ac=document.getElementById('avatarChip');if(ac)ac.onclick=()=>{state.tab='profile';state.screen='tab';renderApp();};
+if(tab==='learn'){
+document.querySelectorAll('.lesson-node:not(.locked)').forEach(node=>{node.onclick=()=>startLesson(parseInt(node.dataset.idx,10));});
+const alpha=document.getElementById('openAlphabet');if(alpha)alpha.onclick=()=>{state.screen='alphabet';renderApp();};
+const wr=document.getElementById('openWriting');if(wr)wr.onclick=()=>{state.screen='writing';renderApp();};
+const sp=document.getElementById('openSpelling');if(sp)sp.onclick=()=>{state.screen='spelling';renderApp();};
+const gr=document.getElementById('openGrammar');if(gr)gr.onclick=()=>{state.screen='grammar';renderApp();};
+const cu=document.getElementById('openCulture');if(cu)cu.onclick=()=>{state.screen='culture';renderApp();};
+}else if(tab==='practice'){
+const b=document.getElementById('startPractice');if(b)b.onclick=startPractice;
+const m=document.getElementById('startMatch');if(m)m.onclick=startMatch;
+}else if(tab==='backgammon'){
+const sb=document.getElementById('startBg');if(sb)sb.onclick=()=>{state.bg=initBg();state.screen='backgammon';renderApp();};
+}else if(tab==='profile'){
+document.querySelectorAll('.avatar-option:not(.locked)').forEach(el=>{el.onclick=()=>{const p=loadProgress();p.avatar=el.dataset.avatar;saveProgress(p);renderApp();};});
+document.querySelectorAll('.theme-option:not(.locked)').forEach(el=>{el.onclick=()=>{const p=loadProgress();p.theme=el.dataset.theme;saveProgress(p);applyTheme();renderApp();};});
+document.querySelectorAll('.dialect-option').forEach(el=>{el.onclick=()=>{const p=loadProgress();p.dialect=el.dataset.dialect;saveProgress(p);refreshDialect();renderApp();};});
+const rs=document.getElementById('resetProgress');if(rs)rs.onclick=()=>{if(confirm('Сбросить весь прогресс?')){localStorage.removeItem(STORAGE_KEY);state.tab='learn';state.screen='tab';applyTheme();refreshDialect();renderApp();}};
+}
+}
+
+function renderApp(){
+  applyTheme();
+  refreshDialect();
+  if(state.screen==='tab'){
+    let content='';
+    if(state.tab==='learn')content=learnHTML();
+    else if(state.tab==='practice')content=practiceHTML();
+    else if(state.tab==='dict')content=dictHTML();
+    else if(state.tab==='backgammon')content=backgammonTabHTML();
+    else if(state.tab==='profile')content=profileHTML();
+    app.innerHTML=headerHTML()+`<div class="content">${content}</div>`+navHTML();
+    bindTabEvents(state.tab);
+  }
+  else if(state.screen==='lesson')renderLesson();
+  else if(state.screen==='result')renderResult();
+  else if(state.screen==='alphabet')renderAlphabet();
+  else if(state.screen==='writing')renderWriting();
+  else if(state.screen==='writingPractice')renderWritingPractice(state.writingLetterIdx);
+  else if(state.screen==='spelling')renderSpellingMenu();
+  else if(state.screen==='spellingGame')renderSpellingGame();
+  else if(state.screen==='spellingResult')renderSpellingResult();
+  else if(state.screen==='grammar')renderGrammar();
+  else if(state.screen==='grammarTopic')renderGrammarTopic();
+  else if(state.screen==='culture')renderCulture();
+  else if(state.screen==='match')renderMatch();
+  else if(state.screen==='matchResult')renderMatchResult();
+  else if(state.screen==='backgammon')renderBackgammon();
+  else if(state.screen==='bgResult')renderBgResult();
+}
+
+applyTheme();
+refreshDialect();
+renderApp();
+
+const boot=document.getElementById('boot');
+if(boot){
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      boot.classList.add('hide');
+      setTimeout(()=>boot.remove(),350);
+    },200);
+  });
+}
+</script>
+</body>
+</html>
