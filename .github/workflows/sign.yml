@@ -1,0 +1,30 @@
+name: Sign APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sign APK
+        run: |
+          APK=$(find . -maxdepth 2 -iname "*.apk" ! -iname "*signed*" | head -n 1)
+          echo "Found: $APK"
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
+          keytool -genkeypair -v -keystore kyanks.keystore -alias kyanks -keyalg RSA -keysize 2048 -validity 10000 -storepass kyanks123 -keypass kyanks123 -dname "CN=Kyanks, OU=Dev, O=Kyanks, L=Moscow, S=Moscow, C=RU"
+          BT=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -n 1)
+          $BT/zipalign -v -p 4 "$APK" aligned.apk
+          $BT/apksigner sign --ks kyanks.keystore --ks-pass pass:kyanks123 --key-pass pass:kyanks123 --out kyanks-signed.apk aligned.apk
+          $BT/apksigner verify --verbose kyanks-signed.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kyanks-signed-apk
+          path: kyanks-signed.apk
