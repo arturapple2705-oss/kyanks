@@ -1,0 +1,11 @@
+{
+  "name": "Кянкс",
+  "short_name": "Кянкс",
+  "description": "Учим армянский язык",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4A9EF5",
+  "theme_color": "#4A9EF5"
+}
