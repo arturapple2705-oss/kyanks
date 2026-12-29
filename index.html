@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Кянкс">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#4A9EF5">
-<link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D0%9A%D1%8F%D0%BD%D0%BA%D1%81%22%2C%22short_name%22%3A%22%D0%9A%D1%8F%D0%BD%D0%BA%D1%81%22%2C%22description%22%3A%22%D0%A3%D1%87%D0%B8%D0%BC%20%D0%B0%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%234A9EF5%22%2C%22theme_color%22%3A%22%234A9EF5%22%7D">
 <title>Кянкс</title>
 <script>
 window.addEventListener('load', function setupPWA(){
@@ -16,6 +16,7 @@ window.addEventListener('load', function setupPWA(){
     const c=document.createElement('canvas');c.width=180;c.height=180;
     const x=c.getContext('2d');
     x.fillStyle='#4A9EF5';x.fillRect(0,0,180,180);
+    x.fillStyle='#2563AB';x.fillRect(0,164,180,16);
     x.fillStyle='#FFFFFF';x.strokeStyle='#FFFFFF';x.lineWidth=6;x.lineJoin='round';
     x.font='900 110px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Mshtakan",Arial,sans-serif';
     x.textAlign='center';x.textBaseline='middle';
@@ -28,12 +29,54 @@ window.addEventListener('load', function setupPWA(){
 });
 </script>
 <style>
+/* ===== КЯНКС · Стрик v2 ===== */
+.streak-fire{font-size:24px;display:inline-block;line-height:1;transition:filter .3s;}
+.streak-fire.bright{filter:drop-shadow(0 0 6px rgba(255,120,0,.75));animation:fireFlick 1.6s ease-in-out infinite;}
+.streak-fire.gray{filter:grayscale(1) brightness(.85);}
+.streak-fire.broken{filter:grayscale(1) opacity(.55);}
+@keyframes fireFlick{0%,100%{transform:scale(1) rotate(-2deg);}50%{transform:scale(1.12) rotate(3deg);}}
+.streak-hint{font-size:10px;font-weight:700;color:var(--text-secondary);margin-top:1px;line-height:1.2;}
+.streak-main .daily-val{font-size:19px;}
+.streak-broken-card{margin:-8px 0 16px;padding:12px 14px;background:var(--bg-card);border:2px solid var(--error);border-bottom-width:4px;border-radius:16px;display:flex;flex-direction:column;gap:8px;}
+.sbc-title{font-size:15px;font-weight:900;color:var(--error-text);}
+.sbc-sub{font-size:11px;font-weight:700;color:var(--text-secondary);}
+.sbc-row{display:flex;gap:10px;align-items:center;}
+.sbc-restore{width:auto;flex:1;padding:13px;font-size:13px;}
+.sbc-x{width:46px;height:46px;border-radius:14px;border:2px solid var(--border-strong);border-bottom-width:4px;background:var(--bg-card);color:var(--text-secondary);font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0;}
+.sbc-x:active{transform:translateY(2px);border-bottom-width:2px;}
+.sbc-warn{font-size:10px;font-weight:700;color:var(--text-secondary);}
+.streak-rewards{display:flex;gap:8px;justify-content:space-between;margin:-8px 0 16px;padding:8px 10px;background:var(--bg-card);border:2px solid var(--border-soft);border-radius:14px;}
+.streak-reward{flex:1;text-align:center;font-size:20px;line-height:1;opacity:.28;filter:grayscale(1);cursor:pointer;transition:transform .1s;}
+.streak-reward.unlocked{opacity:1;filter:none;}
+.streak-reward:active{transform:scale(.9);}
+
+/* Награда (еда) с 3D-подпрыгиванием и огнём */
+.reward-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:3000;padding:24px;}
+.reward-modal{position:relative;background:var(--bg-card);border-radius:26px;padding:28px 22px 22px;max-width:320px;width:100%;text-align:center;border:2px solid var(--border-soft);border-bottom-width:5px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;}
+.reward-modal::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 50% 30%,rgba(255,140,0,.35),transparent 60%);animation:rewardGlow 2s ease-in-out infinite;pointer-events:none;}
+.reward-3d{font-size:84px;line-height:1;position:relative;z-index:1;animation:rewardBounce3d 1.1s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));}
+.reward-3d::after{content:'🔥';position:absolute;right:-22px;bottom:-6px;font-size:38px;animation:fireFlick 1.2s infinite;filter:drop-shadow(0 0 8px #FF6D00);}
+@keyframes rewardBounce3d{0%{transform:perspective(600px) translateY(70px) scale(.4) rotateX(60deg);opacity:0;}55%{transform:perspective(600px) translateY(-18px) scale(1.15) rotateX(-10deg);opacity:1;}70%{transform:translateY(6px) scale(.96) rotateX(4deg);}85%{transform:translateY(-6px) scale(1.04);}100%{transform:translateY(0) scale(1);}}
+@keyframes rewardGlow{0%,100%{opacity:.6;}50%{opacity:1;}}
+.reward-title{font-size:20px;font-weight:900;color:var(--accent);position:relative;z-index:1;}
+.reward-sub{font-size:13px;font-weight:800;color:var(--text-secondary);position:relative;z-index:1;}
+
+/* Dev-панель */
+.dev-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:4000;padding:18px;}
+.dev-panel{background:var(--bg-card);border-radius:20px;padding:18px;max-width:380px;width:100%;max-height:86vh;overflow-y:auto;border:2px solid var(--border-soft);border-bottom-width:4px;display:flex;flex-direction:column;gap:10px;}
+.dev-title{font-size:16px;font-weight:900;color:var(--text-primary);}
+.dev-row{display:flex;gap:8px;flex-wrap:wrap;}
+.dev-btn{padding:10px 12px;border-radius:12px;border:2px solid var(--border-strong);border-bottom-width:4px;background:var(--bg-card);color:var(--text-primary);font-weight:800;font-size:13px;cursor:pointer;}
+.dev-btn:active{transform:translateY(2px);border-bottom-width:2px;}
+.dev-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent-dark);}
+.dev-input{flex:1;min-width:80px;padding:10px;border-radius:12px;border:2px solid var(--border-strong);background:var(--bg-app);color:var(--text-primary);font-size:15px;font-weight:800;}
+.dev-note{font-size:11px;color:var(--text-secondary);font-weight:700;};style>
 :root{--bg-app:#F7F2E8;--bg-card:#FFFFFF;--border-soft:#EDE7DA;--border-strong:#E5DFD2;--border-path:#D4CFC4;--text-primary:#3D3A36;--text-secondary:#9B9186;--text-muted:#B5AFA4;--accent:#4A9EF5;--accent-dark:#2563AB;--accent-bg:#D6E9FD;--accent-text:#2563AB;--accent-soft-bg:#F0F7FF;--success:#58CC02;--success-dark:#46A302;--success-bg:#D7FFB8;--success-text:#3A7D02;--error:#FF4B4B;--error-dark:#C62828;--error-bg:#FFE2E2;--error-text:#C62828;--disabled-bg:#D4CFC4;--disabled-border:#B5AFA4;--bg-board:#E6D8BF;--bg-board-border:#C9B795;--bg-point:#F5EDDD;--bg-bar:#CDB894;--checker-w:#FFFFFF;--checker-w-border:#B5A58A;--checker-b:#4A4A4A;--checker-b-border:#2A2A2A;--bg-status-text:#6B655D;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#F0F7FF;--wotd-border:#D6E9FD;}
 body.dark{--bg-app:#1A1A1D;--bg-card:#2A2A2E;--border-soft:#3A3A3F;--border-strong:#454549;--border-path:#454549;--text-primary:#F0EDE5;--text-secondary:#A0A0A5;--text-muted:#6B6B70;--accent:#4A9EF5;--accent-dark:#2563AB;--accent-bg:#1E3A5C;--accent-text:#A8CDF5;--accent-soft-bg:#1E2A3C;--success:#58CC02;--success-dark:#46A302;--success-bg:#2D4A15;--success-text:#7ED321;--error:#FF4B4B;--error-dark:#C62828;--error-bg:#4A1E1E;--error-text:#FF7B7B;--disabled-bg:#3A3A3F;--disabled-border:#55555A;--bg-board:#3A3225;--bg-board-border:#5A4A35;--bg-point:#4A3F2F;--bg-bar:#3A2A1A;--checker-w:#F0F0E0;--checker-w-border:#8A7A60;--checker-b:#1A1A1A;--checker-b-border:#0A0A0A;--bg-status-text:#A8A095;--wotd-grad-1:#2A2A2E;--wotd-grad-2:#1E3A5C;--wotd-border:#2563AB;}
 body.theme-sunset{--bg-app:#FFF1E6;--bg-card:#FFFFFF;--border-soft:#F5DEC8;--border-strong:#E8C9A5;--border-path:#E0BFA0;--text-primary:#4A2C1A;--text-secondary:#A68872;--text-muted:#C0A28C;--accent:#FF6B4A;--accent-dark:#C44225;--accent-bg:#FFE4DC;--accent-text:#C44225;--accent-soft-bg:#FFF0E8;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#FFE8DD;--wotd-border:#FFC9B5;--disabled-bg:#E0BFA0;--disabled-border:#C0A280;}
 body.theme-ocean{--bg-app:#E8F4F8;--bg-card:#FFFFFF;--border-soft:#C8DDE5;--border-strong:#B8D0DA;--border-path:#A8C0CC;--text-primary:#1A3A4A;--text-secondary:#6E93A5;--text-muted:#9BB5C2;--accent:#2E86AB;--accent-dark:#1A5D7E;--accent-bg:#DCEFF5;--accent-text:#1A5D7E;--accent-soft-bg:#E8F4F8;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#DCEEF5;--wotd-border:#A8C8D5;--disabled-bg:#A8C0CC;--disabled-border:#8CA5B0;}
 body.theme-forest{--bg-app:#EAF5E5;--bg-card:#FFFFFF;--border-soft:#D4E5C8;--border-strong:#C4D9B4;--border-path:#B0C9A0;--text-primary:#2A3A24;--text-secondary:#708C64;--text-muted:#96AC8A;--accent:#3A8A3A;--accent-dark:#235823;--accent-bg:#D8ECD0;--accent-text:#235823;--accent-soft-bg:#E4F2DC;--wotd-grad-1:#FFFFFF;--wotd-grad-2:#DFF0D5;--wotd-border:#B0CCA0;--disabled-bg:#B0C9A0;--disabled-border:#90A880;}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-app);color:var(--text-primary);overflow:hidden;overscroll-behavior:none;transition:background .3s,color .3s;}
 #app{height:100vh;height:100dvh;max-width:500px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:var(--bg-app);}
 .header{padding:calc(12px + env(safe-area-inset-top)) 18px 12px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border-bottom:2px solid var(--border-soft);}
@@ -184,7 +227,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .toast-title{font-weight:900;font-size:14px;color:var(--text-primary);}
 .toast-desc{font-size:12px;color:var(--text-secondary);font-weight:700;}
 .loading-screen{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;background:#4A9EF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:9999;opacity:1;transition:opacity .3s ease;}
-.loading-screen.hide{opacity:0;pointer-events:none;transition-delay:1s;}
+.loading-screen.hide{opacity:0;pointer-events:none;}
 .loading-logo{width:104px;height:104px;background:#fff;border-radius:28px;border-bottom:6px solid rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#4A9EF5;font-size:60px;font-weight:900;animation:loadingPop .5s cubic-bezier(.34,1.56,.64,1);}
 .loading-name{color:#fff;font-size:30px;font-weight:900;letter-spacing:-.5px;animation:loadingPop .5s cubic-bezier(.34,1.56,.64,1);}
 @keyframes loadingPop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
@@ -1169,11 +1212,476 @@ if(boot){
 }
 </script>
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(console.warn);
+/* ============================================================
+   КЯНКС · Стрик v2 (02:00, восстановление, награды, dev-панель)
+   ============================================================ */
+(function(){
+  'use strict';
+
+  const STREAK_KEY = 'streak_v2';
+  const GRACE_MS = 2 * 60 * 60 * 1000;
+  const REFILL_MS = 30 * 24 * 60 * 60 * 1000;
+  const MILESTONES = [
+    { min: 3,   emoji: '🍢', title: 'Шашлык на лаваше', sub: 'Серия 3 дня' },
+    { min: 10,  emoji: '🥘', title: 'Долма',            sub: 'Серия 10 дней' },
+    { min: 30,  emoji: '🫓', title: 'Женгялов хац',     sub: 'Серия 30 дней' },
+    { min: 100, emoji: '🍇', title: 'Гранат',           sub: 'Серия 100 дней' },
+    { min: 150, emoji: '🍖', title: 'Царское мясо',     sub: 'Серия 150 дней' },
+    { min: 200, emoji: '👑', title: 'Царский пир',      sub: 'Серия 200 дней' }
+  ];
+
+  function calKey(ts){
+    const d = new Date(ts);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function effDayNum(ts){
+    const d = new Date(ts - GRACE_MS);
+    return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  function effDayDiff(fromTs, toTs){
+    return effDayNum(toTs) - effDayNum(fromTs);
+  }
+  function todayKeySafe(){
+    try { return getTodayKey(); } catch(e) { return calKey(Date.now()); }
+  }
+
+  function getS(){
+    const p = loadProgress();
+    if (!p[STREAK_KEY]) {
+      p[STREAK_KEY] = { streak: 0, lastTs: 0, broken: false, attempts: 3, refillStart: null, rewards: [] };
+      saveProgress(p);
+    }
+    const s = p[STREAK_KEY];
+    if (typeof s.streak !== 'number') s.streak = 0;
+    if (typeof s.lastTs !== 'number') s.lastTs = 0;
+    if (typeof s.attempts !== 'number') s.attempts = 3;
+    if (typeof s.broken !== 'boolean') s.broken = false;
+    if (!Array.isArray(s.rewards)) s.rewards = [];
+    return s;
+  }
+  function saveS(s){
+    const p = loadProgress();
+    p[STREAK_KEY] = s;
+    saveProgress(p);
+  }
+
+  function checkS(){
+    const s = getS();
+    const now = Date.now();
+    let changed = false;
+
+    if (s.attempts < 3) {
+      if (!s.refillStart) { s.refillStart = now; changed = true; }
+      else if (now - s.refillStart >= REFILL_MS) {
+        s.attempts = 3;
+        s.refillStart = null;
+        changed = true;
+      }
+    }
+
+    if (s.lastTs && s.streak > 0) {
+      const diff = effDayDiff(s.lastTs, now);
+      if (diff >= 2 && !s.broken) { s.broken = true; changed = true; }
+    }
+
+    if (changed) saveS(s);
+
+    let status = 'none';
+    if (!s.lastTs || s.streak <= 0) status = 'none';
+    else if (s.broken) status = 'broken';
+    else {
+      const diff = effDayDiff(s.lastTs, now);
+      if (diff <= 0) {
+        status = (calKey(s.lastTs) === calKey(now)) ? 'active' : 'grace';
+      } else if (diff === 1) {
+        status = 'pending';
+      } else {
+        status = 'broken';
+      }
+    }
+
+    let display = 0;
+    if (status === 'active' || status === 'grace' || status === 'pending') display = s.streak;
+
+    return { s: s, status: status, display: display };
+  }
+
+  function recordActivity(){
+    const s = getS();
+    const now = Date.now();
+    const chk = checkS();
+
+    if (s.broken || chk.status === 'broken') {
+      s.streak = 1;
+      s.broken = false;
+      s.lastTs = now;
+    } else if (!s.lastTs || s.streak <= 0) {
+      s.streak = 1;
+      s.broken = false;
+      s.lastTs = now;
+    } else {
+      const diff = effDayDiff(s.lastTs, now);
+      if (diff <= 0) {
+        s.lastTs = now;
+      } else if (diff === 1) {
+        s.streak += 1;
+        s.lastTs = now;
+      } else {
+        s.streak = 1;
+        s.broken = false;
+        s.lastTs = now;
+      }
+    }
+
+    const newly = [];
+    MILESTONES.forEach(function(m){
+      if (s.streak >= m.min && s.rewards.indexOf(m.min) === -1) {
+        s.rewards.push(m.min);
+        newly.push(m);
+      }
+    });
+
+    saveS(s);
+
+    if (newly.length) {
+      newly.forEach(function(m, i){
+        setTimeout(function(){ showRewardModal(m); }, 350 + i * 450);
+      });
+    }
+    enhanceStreakUI();
+  }
+
+  function restoreStreak(){
+    const s = getS();
+    checkS();
+    if (!s.broken || s.attempts <= 0) return;
+
+    if (s.attempts === 3) s.refillStart = Date.now();
+    s.attempts -= 1;
+    s.broken = false;
+    s.lastTs = Date.now();
+
+    saveS(s);
+    try { if (typeof playSuccess === 'function') playSuccess(); } catch(e) {}
+    enhanceStreakUI();
+    if (typeof renderApp === 'function') renderApp();
+  }
+
+  function dismissBroken(){
+    const s = getS();
+    s.broken = false;
+    s.streak = 0;
+    s.lastTs = 0;
+    saveS(s);
+    enhanceStreakUI();
+    if (typeof renderApp === 'function') renderApp();
+  }
+
+  function showRewardModal(m){
+    const ov = document.createElement('div');
+    ov.className = 'reward-modal-overlay';
+    ov.innerHTML =
+      '<div class="reward-modal">' +
+        '<div class="reward-3d">' + m.emoji + '</div>' +
+        '<div class="reward-title">' + m.title + '</div>' +
+        '<div class="reward-sub">' + m.sub + '</div>' +
+        '<button class="btn-3d" id="rewardOkBtn" style="margin-top:6px;">Круто!</button>' +
+      '</div>';
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+    const btn = ov.querySelector('#rewardOkBtn');
+    if (btn) btn.addEventListener('click', function(){ ov.remove(); });
+    try { if (typeof playSuccess === 'function') playSuccess(); } catch(e) {}
+  }
+
+  function ensureBrokenCard(card, chk){
+    let bc = document.getElementById('streakBrokenCard');
+    if (chk.status !== 'broken') {
+      if (bc) bc.remove();
+      return;
+    }
+    if (!bc) {
+      bc = document.createElement('div');
+      bc.id = 'streakBrokenCard';
+      bc.className = 'streak-broken-card';
+      card.insertAdjacentElement('afterend', bc);
+    } else if (bc.previousElementSibling !== card) {
+      card.insertAdjacentElement('afterend', bc);
+    }
+    const s = chk.s;
+    bc.innerHTML =
+      '<div class="sbc-title">Серия прервалась</div>' +
+      '<div class="sbc-sub">Было ' + s.streak + ' дн. · попытки восстановления: ' + s.attempts + '/3</div>' +
+      '<div class="sbc-row">' +
+        '<button class="btn-3d sbc-restore" id="restoreStreakBtn"' + (s.attempts <= 0 ? ' disabled' : '') + '>Восстановить</button>' +
+        '<button class="sbc-x" id="dismissBrokenBtn">✕</button>' +
+      '</div>' +
+      (s.attempts <= 0 ? '<div class="sbc-warn">Попытки закончились. Восстановятся через 30 дней.</div>' : '');
+    const rb = bc.querySelector('#restoreStreakBtn');
+    if (rb) rb.addEventListener('click', restoreStreak);
+    const db = bc.querySelector('#dismissBrokenBtn');
+    if (db) db.addEventListener('click', dismissBroken);
+  }
+
+  function ensureRewardsRow(card, chk){
+    let row = document.getElementById('streakRewardsRow');
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'streakRewardsRow';
+      row.className = 'streak-rewards';
+    }
+    const anchor = document.getElementById('streakBrokenCard') || card;
+    anchor.insertAdjacentElement('afterend', row);
+    const rewards = chk.s.rewards || [];
+    row.innerHTML = MILESTONES.map(function(m){
+      const un = rewards.indexOf(m.min) !== -1;
+      return '<div class="streak-reward ' + (un ? 'unlocked' : '') + '" data-streak-reward="' + m.min + '">' + m.emoji + '</div>';
+    }).join('');
+  }
+
+  function enhanceStreakUI(){
+    const card = document.querySelector('.daily-card');
+    if (!card) return;
+
+    const chk = checkS();
+    const s = chk.s;
+    const sig = chk.status + '|' + chk.display + '|' + s.streak + '|' + s.attempts + '|' + (s.rewards || []).join(',');
+
+    if (card.dataset.streakSig === sig) return;
+    card.dataset.streakSig = sig;
+
+    const first = card.querySelector('.daily-item');
+    if (first) {
+      let fireCls = '';
+      if (chk.status === 'active') fireCls = 'bright';
+      else if (chk.status === 'broken') fireCls = 'broken';
+      else if (chk.status === 'grace' || chk.status === 'pending') fireCls = 'gray';
+
+      let hint = '';
+      if (chk.status === 'none') hint = 'Начни серию сегодня';
+      else if (chk.status === 'active') hint = 'Сегодня защищено 🔥';
+      else if (chk.status === 'grace') hint = 'До 02:00 сохрани серию';
+      else if (chk.status === 'pending') hint = 'Сделай активность до 02:00';
+      else if (chk.status === 'broken') hint = 'Серия прервалась';
+
+      first.className = 'daily-item streak-main';
+      first.innerHTML =
+        '<span class="streak-fire ' + fireCls + '">🔥</span>' +
+        '<div>' +
+          '<div class="daily-val streak-val">' + chk.display + ' дн.</div>' +
+          '<div class="daily-lbl">Стрик</div>' +
+          '<div class="streak-hint">' + hint + '</div>' +
+        '</div>';
+    }
+
+    ensureBrokenCard(card, chk);
+    ensureRewardsRow(card, chk);
+  }
+
+  function getDailyRaw(){
+    const p = loadProgress();
+    const dk = getDailyKey();
+    const today = todayKeySafe();
+    let changed = false;
+    if (!p[dk]) { p[dk] = { date: today, lessons: 0, streak: 0, lastActiveDate: null }; changed = true; }
+    if (p[dk].date !== today) { p[dk].date = today; p[dk].lessons = 0; changed = true; }
+    if (changed) saveProgress(p);
+    return p[dk];
+  }
+
+  window.getDailyState = function(){
+    const raw = getDailyRaw();
+    const chk = checkS();
+    return {
+      date: raw.date,
+      lessons: raw.lessons || 0,
+      streak: chk.display,
+      lastActiveDate: chk.s.lastTs ? calKey(chk.s.lastTs) : null
+    };
+  };
+
+  window.markLessonDone = function(id){
+    const p = loadProgress();
+    p[lessonKey(id)] = true;
+    saveProgress(p);
+
+    const p2 = loadProgress();
+    const dk = getDailyKey();
+    const today = todayKeySafe();
+    if (!p2[dk]) p2[dk] = { date: today, lessons: 0 };
+    if (p2[dk].date !== today) { p2[dk].date = today; p2[dk].lessons = 0; }
+    p2[dk].lessons = (p2[dk].lessons || 0) + 1;
+    saveProgress(p2);
+
+    recordActivity();
+  };
+
+  function wrapGlobal(name){
+    const orig = window[name];
+    if (typeof orig !== 'function' || orig.__kyanksStreakWrapped) return;
+    const wrapped = function(){
+      const res = orig.apply(this, arguments);
+      try { recordActivity(); } catch(e) {}
+      return res;
+    };
+    wrapped.__kyanksStreakWrapped = true;
+    window[name] = wrapped;
+  }
+
+  ['renderBgResult', 'renderMatchResult', 'renderSpellingResult', 'addMatchWin', 'playSuccess'].forEach(wrapGlobal);
+
+  document.addEventListener('click', function(e){
+    const el = e.target.closest('[data-streak-reward]');
+    if (!el) return;
+    const min = parseInt(el.dataset.streakReward, 10);
+    const m = MILESTONES.find(function(x){ return x.min === min; });
+    if (!m) return;
+    const s = getS();
+    if (s.rewards.indexOf(min) !== -1) {
+      try { showAchievementToast({ icon: m.emoji, title: m.title, desc: m.sub }); } catch(err) {}
+    } else {
+      try { showAchievementToast({ icon: '🔒', title: 'Награда за ' + min + ' дн.', desc: 'Продолжай серию!' }); } catch(err) {}
+    }
   });
-}
+
+  let brandTaps = 0;
+  let brandTimer = null;
+
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.brand')) return;
+    brandTaps++;
+    clearTimeout(brandTimer);
+    brandTimer = setTimeout(function(){ brandTaps = 0; }, 2500);
+    if (brandTaps >= 5) {
+      brandTaps = 0;
+      openDevPanel();
+    }
+  });
+
+  function setStreakDev(n){
+    const s = getS();
+    n = Math.max(0, Math.floor(n || 0));
+    if (n <= 0) {
+      s.streak = 0;
+      s.lastTs = 0;
+      s.broken = false;
+    } else {
+      s.streak = n;
+      s.lastTs = Date.now();
+      s.broken = false;
+    }
+    MILESTONES.forEach(function(m){
+      if (n >= m.min && s.rewards.indexOf(m.min) === -1) s.rewards.push(m.min);
+    });
+    saveS(s);
+    enhanceStreakUI();
+    if (typeof renderApp === 'function') renderApp();
+  }
+
+  function openDevPanel(){
+    const s = getS();
+    const ov = document.createElement('div');
+    ov.className = 'dev-overlay';
+    ov.innerHTML =
+      '<div class="dev-panel">' +
+        '<div class="dev-title">🛠 Режим разработчика</div>' +
+        '<div class="dev-note">Стрик: ' + s.streak + ' дн · попытки: ' + s.attempts + '/3 · обрыв: ' + (s.broken ? 'да' : 'нет') + '</div>' +
+        '<div class="dev-row">' +
+          '<input class="dev-input" id="devStreakInput" type="number" min="0" placeholder="Например, 50">' +
+          '<button class="dev-btn primary" id="devSetStreak">Поставить</button>' +
+        '</div>' +
+        '<div class="dev-row">' +
+          [0,3,10,30,100,150,200].map(function(n){ return '<button class="dev-btn" data-dev-set="' + n + '">' + n + '</button>'; }).join('') +
+        '</div>' +
+        '<div class="dev-row">' +
+          '<button class="dev-btn" id="devRestoreAttempts">Вернуть 3 попытки</button>' +
+          '<button class="dev-btn" id="devBreakNow">Сделать обрыв</button>' +
+          '<button class="dev-btn" id="devActiveToday">Активен сегодня</button>' +
+        '</div>' +
+        '<div class="dev-row">' +
+          '<button class="dev-btn" id="devUnlockLessons">Открыть все уроки</button>' +
+          '<button class="dev-btn" id="devResetLessons">Сбросить уроки</button>' +
+        '</div>' +
+        '<div class="dev-row">' +
+          '<button class="dev-btn" id="devClose">Закрыть</button>' +
+        '</div>' +
+      '</div>';
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+
+    ov.querySelector('#devClose').addEventListener('click', function(){ ov.remove(); });
+    ov.querySelector('#devSetStreak').addEventListener('click', function(){
+      const v = parseInt(ov.querySelector('#devStreakInput').value, 10);
+      setStreakDev(isNaN(v) ? 0 : v);
+      ov.remove();
+    });
+    ov.querySelectorAll('[data-dev-set]').forEach(function(b){
+      b.addEventListener('click', function(){
+        setStreakDev(parseInt(b.dataset.devSet, 10));
+        ov.remove();
+      });
+    });
+    ov.querySelector('#devRestoreAttempts').addEventListener('click', function(){
+      const st = getS(); st.attempts = 3; st.refillStart = null; saveS(st);
+      ov.remove(); enhanceStreakUI();
+    });
+    ov.querySelector('#devBreakNow').addEventListener('click', function(){
+      const st = getS();
+      if (st.streak > 0) {
+        st.lastTs = Date.now() - 3 * 86400000;
+        st.broken = true;
+        saveS(st);
+      }
+      ov.remove();
+      enhanceStreakUI();
+      if (typeof renderApp === 'function') renderApp();
+    });
+    ov.querySelector('#devActiveToday').addEventListener('click', function(){
+      const st = getS();
+      if (st.streak <= 0) st.streak = 1;
+      st.lastTs = Date.now();
+      st.broken = false;
+      saveS(st);
+      ov.remove();
+      enhanceStreakUI();
+      if (typeof renderApp === 'function') renderApp();
+    });
+    ov.querySelector('#devUnlockLessons').addEventListener('click', function(){
+      const p = loadProgress();
+      const d = getActiveDialect();
+      ALL_LESSONS.forEach(function(l){ p['lesson_' + d + '_' + l.globalIndex] = true; });
+      saveProgress(p);
+      ov.remove();
+      if (typeof renderApp === 'function') renderApp();
+    });
+    ov.querySelector('#devResetLessons').addEventListener('click', function(){
+      const p = loadProgress();
+      const d = getActiveDialect();
+      Object.keys(p).forEach(function(k){
+        if (k.indexOf('lesson_' + d + '_') === 0) delete p[k];
+      });
+      saveProgress(p);
+      ov.remove();
+      if (typeof renderApp === 'function') renderApp();
+    });
+  }
+
+  const obs = new MutationObserver(function(){ enhanceStreakUI(); });
+
+  function bootStreakV2(){
+    const appEl = document.getElementById('app');
+    if (appEl) obs.observe(appEl, { childList: true, subtree: true });
+    enhanceStreakUI();
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(bootStreakV2, 0);
+  } else {
+    window.addEventListener('load', bootStreakV2);
+  }
+  window.addEventListener('load', function(){ setTimeout(bootStreakV2, 50); });
+
+})();
 </script>
 </body>
 </html>
