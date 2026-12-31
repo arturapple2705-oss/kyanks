@@ -2604,5 +2604,619 @@ body.theme-gold #app:not(.learn-bg){
   };
 })();
 </script>
+<style>
+/* === Убираем белые полосы сверху и снизу в тёмной/золотой теме === */
+html:has(body.dark){background:#1A1A1D!important;}
+html:has(body.theme-gold){background:#1C1410!important;}
+
+body.dark #app.learn-bg .header{
+  background:rgba(26,26,29,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom-color:#3A3A3F;
+}
+body.theme-gold #app.learn-bg .header{
+  background:rgba(28,20,16,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom-color:#4A3423;
+}
+
+body.dark #app.learn-bg .nav{
+  background:rgba(26,26,29,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-top-color:#3A3A3F;
+}
+body.theme-gold #app.learn-bg .nav{
+  background:rgba(28,20,16,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-top-color:#4A3423;
+}
+</style>
+
+<script>
+(function(){
+  'use strict';
+  function syncChrome(){
+    var isDark = document.body.classList.contains('dark');
+    var isGold = document.body.classList.contains('theme-gold');
+    var bg = isGold ? '#1C1410' : (isDark ? '#1A1A1D' : '#F7F2E8');
+    document.documentElement.style.background = bg;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', bg);
+  }
+  var orig = window.applyTheme;
+  if (typeof orig === 'function' && !orig.__kyChrome) {
+    var wrapped = function(){
+      var r = orig.apply(this, arguments);
+      try { syncChrome(); } catch(e){}
+      return r;
+    };
+    wrapped.__kyChrome = true;
+    window.applyTheme = wrapped;
+  }
+  window.addEventListener('load', function(){ setTimeout(syncChrome, 150); });
+  new MutationObserver(syncChrome).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<style>
+/* === Тропа уроков: живые детали === */
+.lesson-node.current{animation:kyBreath 2.8s ease-in-out infinite;}
+@keyframes kyBreath{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
+
+.ky-sparks{position:absolute;inset:-22px;pointer-events:none;z-index:0;}
+.ky-sparks span{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#FFFDE7 0%,#FFD54F 60%,rgba(255,213,79,0) 100%);box-shadow:0 0 8px rgba(255,213,79,.9);opacity:0;animation:kySpark 2.6s ease-in-out infinite;}
+@keyframes kySpark{0%{opacity:0;transform:translateY(6px) scale(.4);}25%{opacity:1;transform:translateY(-4px) scale(1);}70%{opacity:.9;transform:translateY(-16px) scale(.9);}100%{opacity:0;transform:translateY(-26px) scale(.3);}}
+
+.node-circle.ky-node-in,.lesson-node.ky-node-in{animation:kyNodeIn .42s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:var(--ky-d,0s);}
+@keyframes kyNodeIn{0%{opacity:0;transform:translateY(16px) scale(.86);}100%{opacity:1;transform:translateY(0) scale(1);}}
+
+.node-circle.ky-done-pop{animation:kyDonePop .55s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--ky-d,0s) + .25s);}
+@keyframes kyDonePop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(88,204,2,.35);}45%{transform:scale(1.22);box-shadow:0 0 0 10px rgba(88,204,2,.15);}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(88,204,2,0);}}
+
+.unit-header{position:relative;overflow:hidden;}
+.unit-header::after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.4) 50%,transparent 100%);transform:skewX(-18deg);animation:kyUnitShine 4.2s ease-in-out infinite;pointer-events:none;}
+@keyframes kyUnitShine{0%{left:-60%;}55%{left:120%;}100%{left:120%;}}
+
+.u-num.ky-pulse{animation:kyNumPulse .75s ease-out;}
+@keyframes kyNumPulse{0%{transform:scale(1);color:#fff;}35%{transform:scale(1.3);color:#FFFDE7;}100%{transform:scale(1);color:#fff;}}
+
+/* === Воздушные детали === */
+.nav-icon.ky-nav-bounce{animation:kyNavBounce .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes kyNavBounce{0%{transform:scale(1) rotate(0);}35%{transform:scale(1.28) rotate(-9deg);}70%{transform:scale(.94) rotate(4deg);}100%{transform:scale(1) rotate(0);}}
+
+.btn-3d{position:relative;overflow:hidden;}
+.ky-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 70%);transform:scale(0);opacity:.85;pointer-events:none;animation:kyRipple .6s ease-out forwards;}
+@keyframes kyRipple{to{transform:scale(1);opacity:0;}}
+
+.letter-modal-overlay{animation:kyOverlayIn .22s ease-out both;}
+.letter-modal{animation:kyModalIn .3s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes kyOverlayIn{from{opacity:0;}to{opacity:1;}}
+@keyframes kyModalIn{from{opacity:0;transform:scale(.92) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+.ky-bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 72%);filter:blur(.6px);pointer-events:none;opacity:0;animation:kyBokehFloat linear infinite;will-change:transform,opacity;}
+@keyframes kyBokehFloat{0%{transform:translate3d(0,20px,0) scale(.8);opacity:0;}15%{opacity:.75;}85%{opacity:.55;}100%{transform:translate3d(14px,-115vh,0) scale(1.15);opacity:0;}}
+</style>
+
+<script>
+(function(){
+  'use strict';
+  if (window.__kyTrailDetails) return;
+  window.__kyTrailDetails = true;
+
+  var seenNodes = new Set();
+  var seenDone = new Set();
+  var prevUnitCounts = new Map();
+  var lastNavTab = null;
+
+  function addBokeh(sc){
+    if (!sc || sc.querySelector('.ky-bokeh')) return;
+    for (var i = 0; i < 10; i++) {
+      var b = document.createElement('div');
+      b.className = 'ky-bokeh';
+      var size = 4 + Math.random() * 6;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (4 + Math.random() * 88) + '%';
+      b.style.bottom = '-30px';
+      b.style.animationDuration = (14 + Math.random() * 10) + 's';
+      b.style.animationDelay = (-Math.random() * 20) + 's';
+      sc.appendChild(b);
+    }
+  }
+
+  function clearOnEnd(el, cls){
+    if (!el) return;
+    var done = false;
+    var fn = function(){
+      if (done) return; done = true;
+      el.classList.remove(cls);
+      el.removeEventListener('animationend', fn);
+    };
+    el.addEventListener('animationend', fn);
+    setTimeout(fn, 1400);
+  }
+
+  function decorateNodes(){
+    var nodes = document.querySelectorAll('.lesson-node');
+    if (!nodes.length) return;
+
+    var newNodes = [];
+    nodes.forEach(function(node){
+      var idx = node.dataset.idx;
+      var isNew = idx != null && !seenNodes.has(idx);
+      if (isNew) { seenNodes.add(idx); newNodes.push(node); }
+      node.__kyIsNew = isNew;
+    });
+
+    var idxInBatch = 0;
+    newNodes.forEach(function(node){
+      var delay = Math.min(idxInBatch * 0.03, 0.45);
+      idxInBatch++;
+      if (idxInBatch > 26) { node.__kyIsNew = false; return; }
+      node.__kyDelay = delay;
+    });
+
+    nodes.forEach(function(node){
+      var circle = node.querySelector('.node-circle');
+      if (!circle) return;
+      var idx = node.dataset.idx;
+      var isNew = !!node.__kyIsNew;
+      var isDone = node.classList.contains('done');
+      var isCurrent = node.classList.contains('current');
+
+      if (isNew) {
+        var d = node.__kyDelay != null ? node.__kyDelay : 0;
+        circle.style.setProperty('--ky-d', d + 's');
+        if (isDone) {
+          node.style.setProperty('--ky-d', d + 's');
+          if (!node.classList.contains('ky-node-in')) {
+            node.classList.add('ky-node-in');
+            clearOnEnd(node, 'ky-node-in');
+          }
+        } else {
+          if (!circle.classList.contains('ky-node-in')) {
+            circle.classList.add('ky-node-in');
+            clearOnEnd(circle, 'ky-node-in');
+          }
+        }
+      }
+
+      if (isDone && idx != null && !seenDone.has(idx)) {
+        seenDone.add(idx);
+        if (!circle.classList.contains('ky-done-pop')) {
+          if (!circle.style.getPropertyValue('--ky-d')) circle.style.setProperty('--ky-d', '0s');
+          circle.classList.add('ky-done-pop');
+          clearOnEnd(circle, 'ky-done-pop');
+        }
+      }
+
+      if (isCurrent && !node.querySelector('.ky-sparks')) {
+        var sp = document.createElement('div');
+        sp.className = 'ky-sparks';
+        for (var i = 0; i < 6; i++) {
+          var s = document.createElement('span');
+          s.style.top = (10 + Math.random() * 70) + '%';
+          s.style.left = (6 + Math.random() * 86) + '%';
+          s.style.animationDelay = (-Math.random() * 2.6) + 's';
+          s.style.animationDuration = (2.2 + Math.random() * 1.4) + 's';
+          sp.appendChild(s);
+        }
+        node.appendChild(sp);
+      }
+    });
+  }
+
+  function pulseUnitCounters(){
+    var headers = document.querySelectorAll('.unit-header');
+    if (!headers.length) return;
+    headers.forEach(function(header, i){
+      var num = header.querySelector('.u-num');
+      var path = header.nextElementSibling;
+      if (!num || !path || !path.classList.contains('path')) return;
+      var count = path.querySelectorAll('.lesson-node.done').length;
+      var prev = prevUnitCounts.get(i);
+      prevUnitCounts.set(i, count);
+      if (prev != null && count > prev) {
+        num.classList.remove('ky-pulse');
+        void num.offsetWidth;
+        num.classList.add('ky-pulse');
+        setTimeout(function(){ num.classList.remove('ky-pulse'); }, 800);
+      }
+    });
+  }
+
+  function bounceNav(){
+    var active = document.querySelector('.nav-btn.active');
+    if (!active) return;
+    var tab = active.dataset.tab;
+    if (lastNavTab !== null && lastNavTab !== tab) {
+      var icon = active.querySelector('.nav-icon');
+      if (icon) {
+        icon.classList.remove('ky-nav-bounce');
+        void icon.offsetWidth;
+        icon.classList.add('ky-nav-bounce');
+        setTimeout(function(){ icon.classList.remove('ky-nav-bounce'); }, 520);
+      }
+    }
+    lastNavTab = tab;
+  }
+
+  var ticking = false;
+  function scan(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      try {
+        var sc = document.getElementById('learnScenery');
+        if (sc) addBokeh(sc);
+        decorateNodes();
+        pulseUnitCounters();
+        bounceNav();
+      } catch(e){}
+    });
+  }
+
+  document.addEventListener('pointerdown', function(e){
+    var b = e.target.closest && e.target.closest('.btn-3d');
+    if (!b || b.disabled) return;
+    var r = b.getBoundingClientRect();
+    var size = Math.max(r.width, r.height) * 1.6;
+    var sp = document.createElement('span');
+    sp.className = 'ky-ripple';
+    sp.style.width = size + 'px';
+    sp.style.height = size + 'px';
+    sp.style.left = (e.clientX - r.left - size / 2) + 'px';
+    sp.style.top = (e.clientY - r.top - size / 2) + 'px';
+    b.appendChild(sp);
+    sp.addEventListener('animationend', function(){ sp.remove(); });
+  }, { passive: true });
+
+  window.addEventListener('load', function(){
+    var appEl = document.getElementById('app');
+    if (appEl) {
+      var obs = new MutationObserver(scan);
+      obs.observe(appEl, { childList: true, subtree: true });
+    }
+    scan();
+  });
+})();
+</script>
+<style>
+/* === Длинные нарды: живой визуал === */
+.bg-board{background:linear-gradient(135deg,#B8860B 0%,#6B4423 50%,#4A2F1A 100%);border:4px solid #3A1F0A;border-radius:22px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 0 24px rgba(0,0,0,.25);position:relative;}
+.bg-half{background:rgba(240,230,200,.92);border-radius:10px;padding:4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.15);}
+.bg-row{gap:8px;margin-bottom:8px;}
+.bg-row:last-child{margin-bottom:0;}
+.bg-bar{background:linear-gradient(180deg,#3A1F0A 0%,#5A3A1A 50%,#3A1F0A 100%);border-radius:4px;width:8px;}
+.bg-point{background:linear-gradient(180deg,#E8D8B8 0%,#C9B795 100%);border-radius:4px;min-height:112px;transition:background .25s,box-shadow .25s,transform .2s;cursor:default;}
+.bg-point.bottom{background:linear-gradient(0deg,#E8D8B8 0%,#C9B795 100%);}
+.bg-point.movable{cursor:pointer;box-shadow:inset 0 0 0 2px #FFC107,0 0 14px rgba(255,193,7,.55);animation:kyPointPulse 1.8s ease-in-out infinite;}
+@keyframes kyPointPulse{0%,100%{box-shadow:inset 0 0 0 2px #FFC107,0 0 14px rgba(255,193,7,.55);}50%{box-shadow:inset 0 0 0 2px #FFC107,0 0 22px rgba(255,193,7,.85);}}
+.bg-point.sel{background:linear-gradient(180deg,#B3E5FC 0%,#81D4FA 100%);box-shadow:inset 0 0 0 3px #0288D1,0 0 18px rgba(2,136,209,.65);transform:scale(1.03);}
+.bg-point.bottom.sel{background:linear-gradient(0deg,#B3E5FC 0%,#81D4FA 100%);}
+.bg-point.dest{background:linear-gradient(180deg,#C8E6C9 0%,#A5D6A7 100%);box-shadow:inset 0 0 0 3px #43A047,0 0 18px rgba(67,160,71,.65);cursor:pointer;}
+.bg-point.bottom.dest{background:linear-gradient(0deg,#C8E6C9 0%,#A5D6A7 100%);}
+.bg-point.dest::after{content:'';position:absolute;top:50%;left:50%;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#43A047 0%,#1B5E20 60%,transparent 75%);transform:translate(-50%,-50%) scale(.7);opacity:.8;animation:kyDestPulse 1.2s ease-in-out infinite;pointer-events:none;}
+@keyframes kyDestPulse{0%,100%{transform:translate(-50%,-50%) scale(.7);opacity:.8;}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1;}}
+.bg-num{color:#6B4423;font-weight:800;opacity:.5;}
+.checker{width:14px;height:14px;border-radius:50%;border:2px solid;flex-shrink:0;box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 -2px 4px rgba(0,0,0,.2);}
+.checker.W{background:radial-gradient(circle at 32% 30%,#FFFFFF 0%,#F5F5F0 55%,#B8B0A0 100%);border-color:#8A7A60;}
+.checker.B{background:radial-gradient(circle at 32% 30%,#6A6A6A 0%,#3A3A3A 55%,#0A0A0A 100%);border-color:#000;}
+.checker-more{color:#4A2F1A;}
+.bg-status{background:rgba(255,255,255,.92);border:2px solid #C9B795;border-bottom-width:4px;border-radius:14px;padding:10px 14px;font-size:14px;color:#3D3A36;box-shadow:0 4px 12px rgba(0,0,0,.12);}
+body.dark .bg-status{background:rgba(42,42,46,.9);color:#F0EDE5;border-color:#454549;}
+.bg-topinfo{background:rgba(255,255,255,.92);border-radius:12px;padding:10px 14px;border:2px solid #C9B795;box-shadow:0 4px 10px rgba(0,0,0,.1);}
+body.dark .bg-topinfo{background:rgba(42,42,46,.9);border-color:#454549;}
+.bg-turn{background:linear-gradient(135deg,#FFB74D 0%,#F57C00 100%);color:#fff;padding:6px 14px;border-radius:14px;font-size:12px;font-weight:900;box-shadow:0 3px 8px rgba(245,124,0,.35);}
+.bg-movesleft{text-align:center;font-size:11px;font-weight:800;color:#9B9186;letter-spacing:.5px;text-transform:uppercase;}
+.bg-dice{display:flex;gap:8px;}
+.die{width:44px;height:44px;background:radial-gradient(circle at 30% 30%,#FFFFFF 0%,#F5F0E0 60%,#D4C8A8 100%);border:2px solid #8B7355;border-bottom-width:5px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:4px;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 -2px 4px rgba(0,0,0,.1);position:relative;}
+.die.empty{background:rgba(255,255,255,.4);border-color:#B5A58A;color:#B5A58A;font-size:20px;font-weight:900;}
+.die-svg{width:100%;height:100%;display:block;}
+.die.rolling{animation:kyDiceRoll .55s cubic-bezier(.34,1.56,.64,1);}
+@keyframes kyDiceRoll{0%{transform:rotate(0) scale(1);}30%{transform:rotate(180deg) scale(1.15);}60%{transform:rotate(360deg) scale(.92);}100%{transform:rotate(720deg) scale(1);}}
+.bg-roll-btn{background:linear-gradient(135deg,#58CC02 0%,#46A302 100%)!important;border-bottom-color:#2E7D32!important;box-shadow:0 4px 10px rgba(70,163,2,.35);}
+</style>
+
+<script>
+(function(){
+  'use strict';
+
+  window.startBackgammon = function(){
+    refreshDialect();
+    const points = Array.from({length:24}, () => []);
+    for(let i=0;i<15;i++){ points[0].push('W'); points[23].push('B'); }
+    state.bg = { points, off:{W:0,B:0}, turn:'W', dice:[], rolled:false, selected:null, gameOver:false, winner:null, headMoves:0 };
+    state.returnTab = 'backgammon';
+    state.screen = 'backgammon';
+    renderApp();
+  };
+
+  window.bgOwnPoints = function(bg, who){
+    const arr = [];
+    bg.points.forEach((p,i) => { if(p.includes(who)) arr.push(i); });
+    return arr;
+  };
+
+  window.bgCanMove = function(bg, from, die){
+    const who = bg.turn;
+    const p = bg.points[from];
+    if(!p.includes(who)) return null;
+
+    const dir = who === 'W' ? 1 : -1;
+    const raw = from + dir * die;
+    const headIndex = who === 'W' ? 0 : 23;
+
+    if(from === headIndex){
+      const isDouble = bg.dice.length >= 2 && bg.dice.every(d => d === bg.dice[0]);
+      const maxFromHead = isDouble ? 2 : 1;
+      if((bg.headMoves || 0) >= maxFromHead) return null;
+    }
+
+    const allHome = bg.points.every((pt,i) => {
+      if(!pt.includes(who)) return true;
+      return who === 'W' ? i >= 18 : i <= 5;
+    });
+
+    if(who === 'W' && raw >= 24){
+      if(!allHome) return null;
+      const dist = 24 - from;
+      if(die === dist) return 'off';
+      if(die > dist){
+        const further = bg.points.some((pt,i) => pt.includes(who) && i < from);
+        if(!further) return 'off';
+      }
+      return null;
+    }
+    if(who === 'B' && raw < 0){
+      if(!allHome) return null;
+      const dist = from + 1;
+      if(die === dist) return 'off';
+      if(die > dist){
+        const further = bg.points.some((pt,i) => pt.includes(who) && i > from);
+        if(!further) return 'off';
+      }
+      return null;
+    }
+    if(raw < 0 || raw > 23) return null;
+
+    const dest = bg.points[raw];
+    const oppCount = dest.filter(c => c !== who).length;
+    if(oppCount >= 2) return null;
+
+    return raw;
+  };
+
+  window.bgValidMoves = function(bg){
+    const who = bg.turn;
+    const moves = [];
+    const diceVals = [...new Set(bg.dice)];
+    bgOwnPoints(bg, who).forEach(from => {
+      diceVals.forEach(die => {
+        const to = bgCanMove(bg, from, die);
+        if(to !== null) moves.push({from, to, die});
+      });
+    });
+    return moves;
+  };
+
+  window.bgMove = function(bg, m){
+    const dieIdx = bg.dice.indexOf(m.die);
+    if(dieIdx === -1) return;
+    const who = bg.turn;
+
+    if(m.to === 'off'){
+      const idx = bg.points[m.from].indexOf(who);
+      if(idx !== -1) bg.points[m.from].splice(idx, 1);
+      bg.off[who]++;
+    } else {
+      const idx = bg.points[m.from].indexOf(who);
+      if(idx !== -1) bg.points[m.from].splice(idx, 1);
+      bg.points[m.to].push(who);
+    }
+    bg.dice.splice(dieIdx, 1);
+    bg.selected = null;
+
+    const headIndex = who === 'W' ? 0 : 23;
+    if(m.from === headIndex) bg.headMoves = (bg.headMoves || 0) + 1;
+
+    playCorrect();
+
+    if(bg.off[who] >= 15){
+      bg.gameOver = true;
+      bg.winner = who;
+      playSuccess();
+      const bgs = getBgStats();
+      bgs.games = (bgs.games || 0) + 1;
+      if(who === 'W') bgs.wins = (bgs.wins || 0) + 1;
+      saveBgStats(bgs);
+      checkAchievements();
+      state.bgResult = {winner: who};
+      state.screen = 'bgResult';
+      renderApp();
+      return;
+    }
+
+    if(bg.dice.length === 0 || bgValidMoves(bg).length === 0){
+      setTimeout(() => bgEndTurn(), 500);
+    }
+    renderBackgammon();
+  };
+
+  window.bgEndTurn = function(){
+    const bg = state.bg;
+    if(!bg) return;
+    bg.turn = bg.turn === 'W' ? 'B' : 'W';
+    bg.dice = [];
+    bg.rolled = false;
+    bg.selected = null;
+    bg.headMoves = 0;
+    renderBackgammon();
+  };
+
+  window.backgammonHTML = function(){
+    return '<div class="tab-page"><h2>Нарды</h2><div class="card"><div class="card-emoji">🎲</div><div class="card-title">Длинные нарды</div><div class="card-text">Все 15 шашек на голове. Идите к дому соперника, блокируйте его точки (2+ шашки), снимайте свои. Побед: ' + (getBgStats().wins || 0) + '.</div><button class="btn-3d" id="startBackgammon">Начать игру</button></div></div>';
+  };
+
+  function dieFace(n){
+    const dots = {
+      1:[[50,50]],
+      2:[[30,30],[70,70]],
+      3:[[30,30],[50,50],[70,70]],
+      4:[[30,30],[70,30],[30,70],[70,70]],
+      5:[[30,30],[70,30],[50,50],[30,70],[70,70]],
+      6:[[30,25],[70,25],[30,50],[70,50],[30,75],[70,75]]
+    };
+    const ps = (dots[n] || []).map(p => '<circle cx="' + p[0] + '%" cy="' + p[1] + '%" r="9%" fill="#2A1A0E"/>').join('');
+    return '<svg class="die-svg" viewBox="0 0 100 100">' + ps + '</svg>';
+  }
+
+  window.renderBackgammon = function(){
+    if(!state.bg){ state.screen='tab'; state.tab='backgammon'; renderApp(); return; }
+    const bg = state.bg;
+    const who = bg.turn;
+    const whoName = who === 'W' ? 'Белые' : 'Чёрные';
+    const validMoves = bg.rolled && !bg.gameOver ? bgValidMoves(bg) : [];
+    const destSet = new Set();
+    const offMove = [];
+    const movableFrom = new Set();
+
+    if(bg.rolled && !bg.gameOver){
+      validMoves.forEach(m => {
+        movableFrom.add(m.from);
+        if(bg.selected === m.from){
+          if(m.to === 'off') offMove.push(m);
+          else destSet.add(m.to);
+        }
+      });
+    }
+
+    function pointHTML(i, bottom){
+      const arr = bg.points[i];
+      const isSelected = bg.selected === i;
+      const isDest = destSet.has(i);
+      const isMovable = movableFrom.has(i);
+      let cls = 'bg-point ' + (bottom ? 'bottom' : 'top');
+      if(isSelected) cls += ' sel';
+      if(isDest) cls += ' dest';
+      if(isMovable && !isSelected) cls += ' movable';
+      let ch = '';
+      if(arr.length){
+        const show = arr.slice(0, 5).map(c => '<div class="checker ' + c + '"></div>').join('');
+        const more = arr.length > 5 ? '<div class="checker-more">+' + (arr.length - 5) + '</div>' : '';
+        ch = '<div class="bg-checkers">' + show + more + '</div>';
+      }
+      return '<div class="' + cls + '" data-bg-point="' + i + '">' + ch + '<div class="bg-num">' + (i+1) + '</div></div>';
+    }
+
+    const topLeft = []; for(let i=12;i<=17;i++) topLeft.push(pointHTML(i,false));
+    const topRight = []; for(let i=18;i<=23;i++) topRight.push(pointHTML(i,false));
+    const botLeft = []; for(let i=0;i<=5;i++) botLeft.push(pointHTML(i,true));
+    const botRight = []; for(let i=6;i<=11;i++) botRight.push(pointHTML(i,true));
+
+    const diceHTML = bg.dice.length
+      ? bg.dice.map(d => '<div class="die">' + dieFace(d) + '</div>').join('')
+      : '<div class="die empty">?</div><div class="die empty">?</div>';
+
+    let status = '';
+    if(bg.gameOver) status = (bg.winner === 'W' ? '🏆 Белые победили!' : '🏆 Чёрные победили!');
+    else if(!bg.rolled) status = whoName + ': брось кубики';
+    else if(validMoves.length === 0) status = 'Нет ходов — передача хода';
+    else if(bg.dice.length === 0) status = 'Ход завершён';
+    else status = whoName + ': выбери шашку';
+
+    const bearOffBtn = offMove.length > 0
+      ? '<button class="btn-3d" id="bgBearOff" style="max-width:220px;margin:0 auto;padding:12px;font-size:13px;">Снять шашку 🎯</button>'
+      : '';
+    const movesLeftText = bg.rolled && bg.dice.length > 0
+      ? '<div class="bg-movesleft">Осталось ходов: ' + bg.dice.length + '</div>'
+      : '';
+
+    app.innerHTML =
+      '<div class="lesson-screen">' +
+        '<div class="lesson-top">' +
+          '<button class="close-btn" id="closeBtn">✕</button>' +
+          '<div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>' +
+          '<div class="question-count">Длинные нарды</div>' +
+        '</div>' +
+        '<div class="question-area">' +
+          '<div class="bg-wrap">' +
+            '<div class="bg-topinfo">' +
+              '<div>⚪ ' + bg.off.W + '/15 · ⚫ ' + bg.off.B + '/15</div>' +
+              '<div class="bg-turn">' + whoName + '</div>' +
+            '</div>' +
+            '<div class="bg-board">' +
+              '<div class="bg-row">' +
+                '<div class="bg-half">' + topLeft.join('') + '</div>' +
+                '<div class="bg-bar"></div>' +
+                '<div class="bg-half">' + topRight.join('') + '</div>' +
+              '</div>' +
+              '<div class="bg-row">' +
+                '<div class="bg-half">' + botLeft.join('') + '</div>' +
+                '<div class="bg-bar bottom"></div>' +
+                '<div class="bg-half">' + botRight.join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-status" id="bgStatus">' + status + '</div>' +
+            movesLeftText +
+            bearOffBtn +
+            '<div class="bg-dice-row">' +
+              '<div class="bg-dice">' + diceHTML + '</div>' +
+              '<button class="btn-3d bg-roll-btn" id="bgRoll" ' + (bg.rolled || bg.gameOver ? 'disabled' : '') + '>Бросить</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const closeBtn = document.getElementById('closeBtn');
+    if(closeBtn) closeBtn.onclick = () => { state.screen='tab'; state.tab='backgammon'; renderApp(); };
+
+    const rollBtn = document.getElementById('bgRoll');
+    if(rollBtn) rollBtn.onclick = () => {
+      if(bg.rolled || bg.gameOver) return;
+      const d1 = 1 + Math.floor(Math.random() * 6);
+      const d2 = 1 + Math.floor(Math.random() * 6);
+      if(d1 === d2){ bg.dice = [d1, d1, d1, d1]; } else { bg.dice = [d1, d2]; }
+      bg.rolled = true;
+      bg.selected = null;
+      bg.headMoves = 0;
+      playDice();
+      renderBackgammon();
+      document.querySelectorAll('.die').forEach((el, i) => {
+        el.classList.add('rolling');
+        el.style.animationDelay = (i * 0.05) + 's';
+        setTimeout(() => el.classList.remove('rolling'), 700);
+      });
+      if(bgValidMoves(bg).length === 0){
+        setTimeout(() => bgEndTurn(), 900);
+      }
+    };
+
+    const bearBtn = document.getElementById('bgBearOff');
+    if(bearBtn && offMove.length > 0) bearBtn.onclick = () => bgMove(bg, offMove[0]);
+
+    document.querySelectorAll('[data-bg-point]').forEach(el => {
+      el.onclick = () => {
+        if(!bg.rolled || bg.gameOver) return;
+        const i = parseInt(el.dataset.bgPoint, 10);
+        if(bg.selected === null){
+          if(movableFrom.has(i)){ bg.selected = i; renderBackgammon(); }
+          return;
+        }
+        const moves = bgValidMoves(bg).filter(m => m.from === bg.selected && m.to === i);
+        if(moves.length){ bgMove(bg, moves[0]); }
+        else {
+          if(movableFrom.has(i)) bg.selected = i; else bg.selected = null;
+          renderBackgammon();
+        }
+      };
+    });
+  };
+})();
+</script>
 </body>
 </html>
